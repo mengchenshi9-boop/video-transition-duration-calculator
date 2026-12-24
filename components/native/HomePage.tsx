@@ -27,6 +27,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     heroText: string;
     sections: HomeSection[];
     faq?: { question: string; answer: string }[];
+    hint?: string;
   };
 
   // The worked example is computed by the same canonical model the tool uses,
@@ -45,6 +46,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="ss-container">
             <h1 className="tool-hero-title">{home.h1}</h1>
             <p className="tool-hero-lede">{home.heroText}</p>
+            {home.hint ? <p className="field-hint tool-hero-hint">{home.hint}</p> : null}
             <TransitionTool t={t} />
             {example.ok && exampleResult && (
               <div className="worked-sample" data-shipsite-sample="worked-example">

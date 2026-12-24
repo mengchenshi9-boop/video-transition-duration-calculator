@@ -101,8 +101,9 @@ input[type="email"] {
 }
 input[type="text"].clips-input,
 input[type="email"],
-select {
-  border-color: color-mix(in srgb, var(--text) 32%, var(--background));
+select,
+textarea.clips-input {
+  border-color: color-mix(in srgb, var(--text) 45%, var(--background));
 }
 .clips-input:focus-visible,
 input[type="email"]:focus-visible,
@@ -305,7 +306,7 @@ li + li { margin-top: 0.5em; }
 
 .plan-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
   gap: 20px;
   align-items: stretch;
 }
@@ -336,17 +337,29 @@ li + li { margin-top: 0.5em; }
 
 /* ---------- chrome: header ---------- */
 
+/* Off-screen by 1px: the link stays reachable for keyboard and screen-reader
+   visitors and appears at the top edge on focus, without any part of it
+   extending past the viewport. */
 .skip-link {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   background: var(--accent);
   color: var(--on-accent);
   padding: 10px 16px;
   border-radius: 0 0 8px 0;
   z-index: 30;
 }
-.skip-link:focus-visible { left: 0; }
+.skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
 
 .site-header {
   background: var(--background);

@@ -942,6 +942,7 @@
     }
   ],
   "footerNote": "Runtime totals are a planning aid; your editing software's timeline is the authoritative runtime. This site is independent and not affiliated with any editing software company.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -949,7 +950,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-4VP9DSXB5N"
   },

@@ -179,6 +179,17 @@
       "copyContractRef": "copy:6e07ef9a1741cc11b15026cebb412b7004fbc5be8d8cb47868c7d51df08e3224",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About This Calculator – How It Works",
+      "description": "What the Video Transition Duration Calculator does, the formula behind the total, who it helps, and when to lengthen or shorten a transition.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-24",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -189,6 +200,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],

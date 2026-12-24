@@ -1,0 +1,68 @@
+{
+  "title": "About This Calculator – How It Works",
+  "description": "What the Video Transition Duration Calculator does, the formula behind the total, who it helps, and when to lengthen or shorten a transition.",
+  "h1": "About this calculator",
+  "heroText": "This is a free browser tool for video editors and short-form or podcast makers who need to know a finished video's total runtime after transitions are taken into account. Enter your clip durations, mark each seam as a hard cut or a transition, and read the total and the transition share. Everything is calculated in your browser — nothing is uploaded.",
+  "ctas": [
+    {
+      "label": "Open the calculator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact us",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-the-math-works",
+      "title": "How the math works",
+      "body": "The tool uses one simple model, and the formula is public so you can check any result by hand:",
+      "items": [
+        {
+          "title": "Total runtime",
+          "body": "The sum of all clip durations, minus the sum of all transition lengths. A transition overlaps the clips it joins, so its length is removed once from the total."
+        },
+        {
+          "title": "Transition share",
+          "body": "The total transition length divided by the total runtime, shown as a percentage of the finished video."
+        },
+        {
+          "title": "Precision",
+          "body": "Durations are entered in seconds with two decimal places, and the total is displayed to the second, so frame-level rounding differences are outside what this tool measures."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "The calculator opens with this example pre-filled: clips of 30, 45 and 60 seconds with one 2-second transition. The sum of the clips is 135 seconds; subtracting the 2-second transition gives 133 seconds, shown as 2:13. The transition is about 1.5% of the runtime."
+    },
+    {
+      "id": "lengthen-or-shorten",
+      "title": "When to lengthen or shorten a transition",
+      "body": "Because a longer transition removes more from the total, transition length is one lever when a runtime is over a platform limit or a client's target. Shortening a transition adds time back; lengthening it trims the total. The transition share shows how much of the runtime transitions are consuming, so you can see when they have grown past what the piece needs."
+    },
+    {
+      "id": "limitations-and-tips",
+      "title": "Limitations and tips",
+      "body": "The result is exact only for the durations you enter. Frame-rate and rounding differences between editors mean your editing software's timeline is the authoritative runtime — trust it where the two disagree. And keep transitions reasonable: a very long transition relative to your clips distorts the total more than the model is meant to serve."
+    },
+    {
+      "id": "verify-before-release",
+      "title": "How to verify before you rely on it",
+      "body": "You can confirm the tool is behaving on your own device in under a minute: open the calculator, confirm the pre-filled example (30 / 45.2 / 60) shows 2:13 and about 1.5%, edit a transition length and confirm the total changes by exactly that amount, then copy the result table as plain text to take with you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who runs this site?",
+      "answer": "It is run by its owner directly. If you want to reach them about a wrong result, a missing feature or your data, the contact form is the monitored channel."
+    },
+    {
+      "question": "Does my clip list get uploaded anywhere?",
+      "answer": "No. Calculations run entirely in your browser, and no file reading or video upload is involved — the durations you type never leave your device."
+    }
+  ]
+}

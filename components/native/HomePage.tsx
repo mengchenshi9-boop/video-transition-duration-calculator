@@ -97,6 +97,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   )}
                 </div>
               ) : null}
+              {section.id === "how-it-works" && (
+                <p>
+                  The full derivation, a worked example you can check by hand and the limits of the model are on the{" "}
+                  <a href="/about/">About this calculator</a> page.
+                </p>
+              )}
               {items.length > 0 ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
             </Section>
           );

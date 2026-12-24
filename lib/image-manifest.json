@@ -1,1 +1,28 @@
-{}
+{
+  "/images/seam-overlap.png": {
+    "width": 1200,
+    "height": 360,
+    "variants": [
+      {
+        "src": "/images/derived/seam-overlap.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/seam-overlap.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/seam-overlap.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/seam-overlap.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}

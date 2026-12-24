@@ -20,6 +20,12 @@ body {
   font-size: 17px;
 }
 
+/* One reading measure and one title treatment across every page. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.ss-section p { max-width: var(--measure); }
+.plan-card p { max-width: none; }
+
 /* ---------- shared container + section rhythm ---------- */
 
 /* .ss-container and .ss-lines are the frame kit's: the header, the sections
@@ -43,7 +49,7 @@ body {
 
 .tool-hero { padding: 32px 0 48px; }
 .tool-hero-title {
-  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-size: var(--text-display);
   margin: 0 0 8px;
   color: var(--text);
 }
@@ -94,8 +100,11 @@ input[type="email"] {
   font: inherit;
   font-variant-numeric: tabular-nums;
 }
-.clips-input:hover,
-input[type="email"]:hover { border-color: #4a616d; }
+input[type="text"].clips-input,
+input[type="email"],
+select {
+  border-color: color-mix(in srgb, var(--text) 32%, var(--background));
+}
 .clips-input:focus-visible,
 input[type="email"]:focus-visible,
 select:focus-visible {
@@ -273,9 +282,32 @@ li + li { margin-top: 0.5em; }
 
 /* ---------- pricing ---------- */
 
+.formula-figure {
+  margin: 20px 0 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--background));
+  max-width: var(--measure);
+}
+.formula-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 0 0 12px;
+}
+.formula-figure code {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  display: block;
+  margin-bottom: 12px;
+}
+.formula-table { margin: 0; }
+.formula-table th[scope="row"] { text-align: left; font-weight: 600; white-space: nowrap; padding-right: 16px; }
+
 .plan-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 20px;
   align-items: stretch;
 }

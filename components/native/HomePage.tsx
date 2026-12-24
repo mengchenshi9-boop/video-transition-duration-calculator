@@ -75,6 +75,26 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               {section.body ? (
                 <div className="section-body">
                   <Paragraphs text={section.body} />
+                  {section.id === "how-it-works" && (
+                    <figure className="formula-figure">
+                      <img
+                        src="/images/seam-overlap.png"
+                        alt="Diagram of three clips on one timeline: a 30 second intro, a 45 second middle and a 60 second close, with a 2 second crossfade overlapping the seam before the close"
+                        width={900}
+                        height={300}
+                        loading="lazy"
+                      />
+                      <code>total = clip₁ + clip₂ + … − overlaps at seams</code>
+                      <table className="ss-table formula-table">
+                        <caption>Worked example: 30 s + 45 s + 60 s with one 2 s crossfade</caption>
+                        <tbody>
+                          <tr><th scope="row">Clips</th><td>30 s, 45 s, 60 s</td></tr>
+                          <tr><th scope="row">Overlap at the seam</th><td>−2 s</td></tr>
+                          <tr><th scope="row">Total runtime</th><td>{example.ok && exampleResult ? formatMmSs(exampleResult.totalSeconds) : ""}</td></tr>
+                        </tbody>
+                      </table>
+                    </figure>
+                  )}
                 </div>
               ) : null}
               {items.length > 0 ? <Points items={items} ordered={Boolean(section.steps)} /> : null}

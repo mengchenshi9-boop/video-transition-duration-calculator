@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly – the same Pro, billed once a year",
-          "body": "$40 a year, planned. Two months free against monthly billing, and the same 100 saved projects and 100 CSV exports a month."
+          "body": "$40 a year, planned. Two months free against monthly billing, billed once a year."
         }
       ]
     },
@@ -42,43 +42,42 @@
         ],
         "rows": [
           {
-            "cells": [
-              "Price",
-              "$0"
-            ],
-            "status": "working",
-            "recordKey": "pricing-price",
-            "observedAt": "2026-12-23"
-          },
+          "cells": [
+            "Price",
+            "$0",
+            "$4 a month, planned"
+          ],
+          "status": "working",
+          "recordKey": "pricing-price"
+        },
           {
             "cells": [
               "Saved projects",
-              "None"
+              "None",
+              "100, planned"
             ],
             "status": "working",
-            "recordKey": "pricing-saved-projects",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-saved-projects"
           },
           {
             "cells": [
               "CSV exports",
-              "None"
+              "None",
+              "100 a month, planned"
             ],
             "status": "working",
-            "recordKey": "pricing-csv-exports",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-csv-exports"
           },
           {
             "cells": [
               "Share links",
-              "No"
+              "No",
+              "Planned"
             ],
             "status": "working",
-            "recordKey": "pricing-share-links",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-share-links"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {

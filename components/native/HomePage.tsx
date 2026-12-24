@@ -110,12 +110,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
         {faq.length > 0 && (
           <Section id="faq" title={t.faqTitle}>
+            <span id="keep-your-work" className="anchor-target" aria-hidden="true" />
             <Faq items={faq} />
           </Section>
         )}
 
         <Closing
-          id="get-started"
+          id="get-your-runtime"
           title={t.closingTitle}
           line={t.closingLine}
           action={

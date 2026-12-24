@@ -33,9 +33,8 @@ p, li { text-wrap: pretty; }
 
 .ss-section {
   padding: 56px 0;
-  border-top: 1px solid var(--line);
 }
-.ss-section:first-child { border-top: none; }
+.anchor-target { display: block; scroll-margin-top: 24px; }
 
 .section-body {
   max-width: var(--measure);
@@ -225,7 +224,6 @@ select {
 /* Worked example beside the tool */
 .worked-sample {
   margin-top: 24px;
-  border-top: 1px solid var(--line);
   padding-top: 20px;
   display: grid;
   gap: 12px;
@@ -351,7 +349,6 @@ li + li { margin-top: 0.5em; }
 .skip-link:focus-visible { left: 0; }
 
 .site-header {
-  border-bottom: 1px solid var(--line);
   background: var(--background);
   position: relative;
   z-index: 10;

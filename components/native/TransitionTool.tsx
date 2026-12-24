@@ -150,7 +150,24 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
               {copied ? t.toolCopied : t.toolCopy}
             </button>
           )}
+          <button
+            type="button"
+            className="btn-quiet"
+            data-shipsite-example="clips-lines"
+            onClick={() => {
+              const input = inputRef.current;
+              if (!input) return;
+              input.value = SAMPLE;
+              setHasText(true);
+              run(SAMPLE);
+            }}
+          >
+            {t.toolExample}
+          </button>
         </div>
+        <p className="status-line sample-note" data-shipsite-example-credit>
+          {t.toolExampleNote}
+        </p>
       </form>
 
       {state === "success" && result && lines && (

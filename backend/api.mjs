@@ -195,6 +195,31 @@ export async function handleApi(request, env, ctx) {
   const path = url.pathname.replace(/\/+$/, "") || url.pathname;
   const method = request.method;
 
+  // ------------------------------------------------------------ events
+  // Aggregate mode: events are accepted (and dropped) even with no database,
+  // so the page's own telemetry never breaks a visit.
+  if (path === "/api/_site/events" && method === "POST") {
+    if (!env.DB) return json({ ok: true });
+    const { body, tooLarge } = await readJsonBody(request);
+    if (tooLarge) return storeBodyTooLarge();
+    const events = Array.isArray(body) ? body : [body];
+    for (const event of events) {
+      if (!event || typeof event.name !== "string" || !event.name) continue;
+      const props = event.props && typeof event.props === "object" ? event.props : {};
+      // Aggregate mode: no identifiers retained.
+      await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, site_version_id, created_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(
+          event.name.slice(0, 100),
+          String(event.path ?? "").slice(0, 300),
+          JSON.stringify({ ...props, sid: undefined, attempt_id: undefined }).slice(0, 2000),
+          typeof props.site_version_id === "string" ? props.site_version_id.slice(0, 100) : null,
+          new Date().toISOString()
+        )
+        .run();
+    }
+    return json({ ok: true });
+  }
+
   if (!env.DB) return bad("db_unavailable", 503, "The site's database is not reachable. Try again shortly.");
 
   // ------------------------------------------------------------- auth
@@ -226,27 +251,6 @@ export async function handleApi(request, env, ctx) {
   }
 
   // ------------------------------------------------------------ events
-  if (path === "/api/_site/events" && method === "POST") {
-    const { body, tooLarge } = await readJsonBody(request);
-    if (tooLarge) return storeBodyTooLarge();
-    const events = Array.isArray(body) ? body : [body];
-    for (const event of events) {
-      if (!event || typeof event.name !== "string" || !event.name) continue;
-      const props = event.props && typeof event.props === "object" ? event.props : {};
-      // Aggregate mode: no identifiers retained.
-      await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, site_version_id, created_at) VALUES (?, ?, ?, ?, ?)")
-        .bind(
-          event.name.slice(0, 100),
-          String(event.path ?? "").slice(0, 300),
-          JSON.stringify({ ...props, sid: undefined, attempt_id: undefined }).slice(0, 2000),
-          typeof props.site_version_id === "string" ? props.site_version_id.slice(0, 100) : null,
-          new Date().toISOString()
-        )
-        .run();
-    }
-    return json({ ok: true });
-  }
-
   // ---------------------------------------------------------- projects
   if (path === "/api/projects") {
     const user = await sessionUser(env, request);

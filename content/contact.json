@@ -14,7 +14,7 @@
     {
       "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Most messages fall into one of these, and each one is easier to act on with its own details.",
+      "body": "The form has one message field and one email field for the reply. Most messages fall into one of these, and each one is easier to act on with its own details.",
       "items": [
         {
           "title": "A result that looks wrong",
@@ -30,14 +30,14 @@
         },
         {
           "title": "A privacy request",
-          "body": "Say what you want done, such as deleting an account or its saved projects, and we will confirm once it is done."
+          "body": "Say what you want done, such as deleting a saved project or a message you sent, and we will confirm once it is done."
         }
       ]
     },
     {
       "id": "what-to-expect",
       "title": "What to expect",
-      "body": "Messages are read by the site's owner, and you will get a reply at the address you put in the form. Billing questions that depend on the payment provider can take a little longer."
+      "body": "The form posts to this site's own backend and stores your message in the site's database, where the owner reads it. You will get a reply at the address you put in the form, and a status line under the button confirms the message was stored when you send it."
     },
     {
       "id": "what-we-cannot-help-with",
@@ -59,5 +59,19 @@
       "@type": "Organization",
       "name": "Video Transition Duration Calculator"
     }
-  }
+  },
+  "faq": [
+    {
+      "question": "Where does my message go?",
+      "answer": "The form posts to this site's own backend, which stores it in the site's database for the owner to read. It is not shared with any other service."
+    },
+    {
+      "question": "How long are messages kept?",
+      "answer": "Messages are kept until they have been answered, and then deleted with the working notes around them. Ask in your message if you want a copy or an earlier deletion."
+    },
+    {
+      "question": "Can I reach the owner without the form?",
+      "answer": "The contact form is the monitored channel and the fastest way to reach the owner. There is no public phone number or office."
+    }
+  ]
 }

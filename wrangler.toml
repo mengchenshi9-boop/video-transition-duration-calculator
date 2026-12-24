@@ -38,11 +38,10 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
-[[env.preview.d1_databases]]
-binding = "DB"
-database_name = "vtdc-preview"
-database_id = "__PREVIEW_DB_ID__"
-migrations_dir = "migrations"
+# D1 binding DB (vtdc-preview, migrations/) is planned but the owner's Cloudflare
+# account is at its maximum number of D1 databases, so the database cannot be
+# created yet. Restore the [[env.preview.d1_databases]] block with the real
+# database_id once a slot frees up; until then /api routes answer db_unavailable.
 
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-247212ed-304-video-transitio.shipsite-preview.dev"
@@ -64,11 +63,9 @@ enabled = true
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
-[[env.production.d1_databases]]
-binding = "DB"
-database_name = "vtdc-production"
-database_id = "__PROD_DB_ID__"
-migrations_dir = "migrations"
+# Same as preview: [[env.production.d1_databases]] (vtdc-production) is planned
+# but blocked on the account's D1 database limit. Restore it with the real
+# database_id once the owner frees a slot.
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_247212ed-304"

@@ -14,26 +14,26 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every calculation is free with no account. Pro is one subscription with a monthly and a yearly price.",
+      "body": "Every calculation is free with no account and no cap, and the calculator itself never changes between plans. Pro, which keeps your work — saved projects, spreadsheet exports and share links — is planned but not on sale yet: there is nothing to buy today, and free use stays exactly as it is.",
       "items": [
         {
           "title": "Free – for occasional checks",
-          "body": "$0. Calculations in your browser whenever you need them, no account, nothing saved between visits."
+          "body": "$0. Calculations in your browser whenever you need them, no account, nothing saved between visits — the Copy button beside a result keeps the total as text."
         },
         {
           "title": "Pro – for editors with weekly projects",
-          "body": "$4 a month. 100 saved projects, 100 CSV exports a month, share links, and everything the free calculator does."
+          "body": "$4 a month, planned. Would add 100 saved projects, 100 CSV exports a month and share links, and everything the free calculator does."
         },
         {
           "title": "Pro yearly – the same Pro, billed once a year",
-          "body": "$40 a year. Two months free against monthly billing, and the same 100 saved projects and 100 CSV exports a month."
+          "body": "$40 a year, planned. Two months free against monthly billing, and the same 100 saved projects and 100 CSV exports a month."
         }
       ]
     },
     {
       "id": "compare",
       "title": "What differs between Free and Pro",
-      "body": "The calculator itself never changes between plans. These are the only differences.",
+      "body": "Today only the free column exists, and it works without limits on calculation. This is what Pro is planned to add beside it.",
       "table": {
         "caption": "Free and Pro, side by side",
         "columns": [
@@ -84,13 +84,13 @@
     {
       "id": "trust",
       "title": "Payments",
-      "body": "Checkout and card payments are handled by Stripe. Your card details never touch this site."
+      "body": "Pro is not open for purchase yet, so there is no checkout on this page today. When it launches, checkout and card payments will be handled by Stripe, and your card details will never touch this site."
     }
   ],
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from your account at any time. Cancellation takes effect at the end of the period you have paid for, and you keep everything Pro includes until then."
+      "answer": "Once Pro is on sale, you will cancel from your account at any time. Cancellation takes effect at the end of the period you have paid for, and you keep everything Pro includes until then."
     },
     {
       "question": "What happens to my saved projects when I cancel?",
@@ -106,7 +106,11 @@
     },
     {
       "question": "Is tax included?",
-      "answer": "The hosted checkout states any tax that applies to your location before you confirm the payment."
+      "answer": "The hosted checkout will state any tax that applies to your location before you confirm the payment."
+    },
+    {
+      "question": "When can I buy Pro?",
+      "answer": "There is no date to promise. The pricing page changes when it opens, and until then every calculation stays free."
     }
   ],
   "schema": {

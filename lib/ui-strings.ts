@@ -34,6 +34,7 @@ const primary = {
   toolResultTransitions: "− {sec} s of transitions",
   toolResultShare: "{share} of the runtime is transition time",
   toolExampleNote: "Example: a 30 s intro, a 45 s middle and a 60 s close with a 2 s crossfade. Edit the lines to enter your own cut.",
+  toolExample: "Try this example",
   toolCopy: "Copy result",
   toolCopied: "Copied",
   toolIdleHint: "Add a clip",

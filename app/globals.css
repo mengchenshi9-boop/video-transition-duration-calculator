@@ -69,6 +69,17 @@ p, li { text-wrap: pretty; }
   gap: 20px;
 }
 
+/* ---------- FAQ: separate with space and tone, not hairlines ---------- */
+
+/* The platform kit draws a hairline above .ss-faq and under each item; the
+   site's look keeps the list quiet instead — remove the rules, let padding
+   and the summary's tone carry the separation. */
+.ss-faq { border-block-start: 0; }
+.ss-faq .ss-faq-item { border-block-end: 0; }
+.ss-faq .ss-faq-item > :not(summary) { margin-block: 0 0; }
+.ss-faq .ss-faq-item:not(:last-child) > summary { padding-block-end: 28px; }
+.ss-faq .ss-faq-item:not(:last-child) > :not(summary) { margin-block-end: 28px; }
+
 .field-label {
   display: block;
   font-weight: 600;

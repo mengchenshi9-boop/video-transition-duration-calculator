@@ -22,11 +22,8 @@ body {
 
 /* ---------- shared container + section rhythm ---------- */
 
-.ss-container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
+/* .ss-container and .ss-lines are the frame kit's: the header, the sections
+   and the footer share their one content edge, so no override here. */
 
 .ss-section {
   padding: 56px 0;
@@ -328,9 +325,6 @@ li + li { margin-top: 0.5em; }
   z-index: 10;
 }
 .header-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 24px;
   min-height: 64px;
   display: flex;
   align-items: center;
@@ -404,8 +398,15 @@ li + li { margin-top: 0.5em; }
 
 @media (max-width: 720px) {
   .header-nav { display: none; }
-  .menu-btn { display: inline-flex; margin-left: auto; }
-  .header-end { margin-left: 0; }
+  .menu-btn { display: inline-flex; margin-left: auto; padding: 0 10px; }
+  .header-end { margin-left: 0; min-width: 0; }
+  .header-inner { gap: 12px; }
+  .brand-name {
+    font-size: 0.8rem;
+    max-width: 52vw;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
   .mobile-menu.open { display: block; }
 }
 
@@ -417,9 +418,7 @@ li + li { margin-top: 0.5em; }
   background: var(--background);
 }
 .footer-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 40px 24px;
+  padding: 40px 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 32px;
@@ -440,12 +439,17 @@ li + li { margin-top: 0.5em; }
 }
 .footer-group a:hover { color: var(--accent); text-decoration: underline; }
 .footer-note {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 24px 32px;
+  margin: 0;
+  padding: 0 0 32px;
   color: var(--text-quiet);
   font-size: 0.9rem;
 }
+.footer-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brand-logo { display: block; }
 
 /* ---------- motion ---------- */
 

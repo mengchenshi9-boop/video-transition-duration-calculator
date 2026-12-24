@@ -52,27 +52,12 @@
     {
       "id": "why-it-matters",
       "title": "Why transitions decide your total",
-      "body": "Platform caps and client briefs give you a hard total to hit, and hand-adding clip durations quietly ignores the seconds that transitions eat. Ten clips joined by three 2-second dissolves already cost 6 seconds — enough to push a submission over a limit.",
-      "items": [
-        {
-          "title": "Deadline briefs",
-          "body": "When a client asks for a 90-second cut, you know before you export whether your edit lands inside it."
-        },
-        {
-          "title": "Platform limits",
-          "body": "Some platforms reject or trim uploads over a set length, so the total is worth checking before you render. YouTube, for one, publishes its [upload requirements](https://support.google.com/youtube/answer/71673), including the maximum video length a file may have."
-        }
-      ]
+      "body": "Platform caps and client briefs give you a hard total to hit, and hand-adding clip durations quietly ignores the seconds transitions eat — ten clips joined by three 2-second dissolves already cost 6 seconds. Some platforms reject or trim uploads over a set length; YouTube, for one, publishes its [upload requirements](https://support.google.com/youtube/answer/71673), including the maximum video length a file may have."
     },
     {
       "id": "before-you-finalize",
       "title": "Before you finalize",
       "body": "The total is exact for the durations you enter, but your editing software's timeline is the authoritative runtime — trust it where the two disagree. The tool flags a transition longer than its own clip and any non-numeric line. If a result looks wrong, [write to us](/contact/)."
-    },
-    {
-      "id": "keep-your-work",
-      "title": "Keep your projects",
-      "body": "Calculations stay free, need no account and run on your device, so nothing is saved between visits — copy the total as text beside the result. A paid plan with saved projects, spreadsheet exports and share links is [planned on the pricing page](/pricing/) but is not open for purchase yet."
     }
   ],
   "faq": [
@@ -94,7 +79,7 @@
     },
     {
       "question": "Can I save a project and come back to it?",
-      "answer": "Free calculations are not saved between visits; copy the result with the button beside it, or keep the list of durations in your notes and paste it back into the tool when you return."
+      "answer": "Free calculations are not saved between visits; copy the result with the button beside it, or keep the list of durations in your notes and paste it back into the tool when you return. A paid plan with saved projects, spreadsheet exports and share links is [planned on the pricing page](/pricing/) but is not open for purchase yet."
     },
     {
       "question": "Who runs this site?",

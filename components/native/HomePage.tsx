@@ -1,0 +1,105 @@
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { Section, Points, Faq, Closing, type Point, type FaqEntry } from "../../components/Layout";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { Paragraphs } from "./Copy";
+import TransitionTool from "./TransitionTool";
+import { parseClips, computeTotals, formatMmSs, formatShare, seamSegments } from "../../lib/transition";
+import type { NativeRouteProps } from "./registry";
+
+type SectionItem = { title?: string; body?: string };
+type HomeSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: SectionItem[];
+  steps?: SectionItem[];
+  table?: unknown;
+};
+
+function toPoints(items: SectionItem[] | undefined): Point[] {
+  return (items ?? []).map((item, i) => ({ key: `${i}`, title: item.title, text: item.body }));
+}
+
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const t = uiStringsFor("en");
+  const home = content as typeof content & {
+    h1: string;
+    heroText: string;
+    sections: HomeSection[];
+    faq?: { question: string; answer: string }[];
+  };
+
+  // The worked example is computed by the same canonical model the tool uses,
+  // never by hand: 30 + (45 with a 2 s cross) + 60.
+  const example = parseClips("30\n45,2\n60");
+  const exampleResult = example.ok ? computeTotals(example.lines) : null;
+  const exampleSegments = example.ok ? seamSegments(example.lines) : [];
+
+  const faq: FaqEntry[] = (home.faq ?? []).map((f, i) => ({ key: `${i}`, question: f.question, answer: f.answer }));
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <div className="tool-hero ss-lines">
+          <div className="ss-container">
+            <h1 className="tool-hero-title">{home.h1}</h1>
+            <p className="tool-hero-lede">{home.heroText}</p>
+            <TransitionTool t={t} />
+            {example.ok && exampleResult && (
+              <div className="worked-sample" data-shipsite-sample="worked-example">
+                <p className="worked-sample-label">{t.workedExampleLabel}</p>
+                <div className="worked-sample-io">
+                  <code className="worked-sample-in">30 &nbsp;45,2 &nbsp;60</code>
+                  <span className="worked-sample-arrow" aria-hidden="true">
+                    →
+                  </span>
+                  <span className="worked-sample-out">
+                    <strong>{formatMmSs(exampleResult.totalSeconds)}</strong> · {formatShare(exampleResult.share)}
+                  </span>
+                </div>
+                <div className="seam-strip" role="img" aria-label={t.workedExampleStripLabel}>
+                  {exampleSegments.map((seg, i) => (
+                    <span key={i} className={seg.kind === "overlap" ? "overlap" : "clip-seg"} style={{ flexGrow: seg.weight }} />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {home.sections.map((section) => {
+          const items = toPoints(section.items ?? section.steps);
+          return (
+            <Section key={section.id} id={section.id} title={section.title}>
+              {section.body ? (
+                <div className="section-body">
+                  <Paragraphs text={section.body} />
+                </div>
+              ) : null}
+              {items.length > 0 ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
+            </Section>
+          );
+        })}
+
+        {faq.length > 0 && (
+          <Section id="faq" title={t.faqTitle}>
+            <Faq items={faq} />
+          </Section>
+        )}
+
+        <Closing
+          id="get-started"
+          title={t.closingTitle}
+          line={t.closingLine}
+          action={
+            <a className="btn-primary primary" href="#calculator">
+              {t.closingAction}
+            </a>
+          }
+        />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

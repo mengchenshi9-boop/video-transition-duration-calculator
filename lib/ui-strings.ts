@@ -12,13 +12,60 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Header / chrome
+  headerMenu: "Menu",
+  headerMenuClose: "Close",
+  skipToTool: "Skip to the calculator",
+  footerHeadingMore: "Site",
+  footerHeadingLegal: "Legal",
+
+  // Tool: transition-runtime
+  toolClipsLabel: "Clips and seams",
+  toolClipsHint: "One clip per line: its length in seconds, then the transition at its right seam — 45,2 is a 45-second clip with a 2-second transition.",
+  toolClipsPlaceholder: "45\n45,2\n60",
+  toolCalculate: "Calculate runtime",
+  toolAddClip: "Add a clip",
+  toolResultLabel: "Total runtime",
+  toolResultSeconds: "{sec} s of video in total",
+  toolResultFootage: "{sec} s of footage",
+  toolResultTransitions: "− {sec} s of transitions",
+  toolResultShare: "{share} of the runtime is transition time",
+  toolExampleNote: "Example: a 30 s intro, a 45 s middle and a 60 s close with a 2 s crossfade. Edit the lines to enter your own cut.",
+  toolCopy: "Copy result",
+  toolCopied: "Copied",
+  toolIdleHint: "Add a clip",
+  toolErrNumber: "Use plain numbers of seconds, one clip per line — for example 45 or 45,2.",
+  toolErrLonger: "A transition can't be longer than the shorter clip it joins — trim the transition or lengthen the clip.",
+  toolErrTotal: "The transitions together are longer than the clips, so the cut has no runtime left.",
+  toolErrEmpty: "Add a clip",
+
+  // Contact form
+  contactNameLabel: "Your name",
+  contactEmailLabel: "Reply address",
+  contactMessageLabel: "Your message",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactEmpty: "Enter your message and the address you want the reply at.",
+  contactSent: "Message sent — thank you. We read every message and reply by email.",
+  contactStored: "Message stored — thank you. We read every message and reply by email.",
+  contactFailed: "The message could not be sent. Check your connection and try again.",
+  contactRetention: "Messages are kept for 90 days, then deleted.",
+  contactTopicLabel: "Subject (optional)",
+
+  // Page furniture
+  workedExampleLabel: "Worked example — computed by the same formula as the tool",
+  workedExampleStripLabel: "Seam strip: three clips with a 2-second crossfade notched at the first seam",
+  ariaSeamStrip: "Seam strip: clips in sequence with each transition notched",
+  faqTitle: "Questions people ask",
+  contactFaqTitle: "Before you write",
+  pricingFaqTitle: "Questions about the plans",
+  closingTitle: "Time your next cut",
+  closingLine: "Enter your clips and seams and see the runtime, transition share and seam strip instantly — nothing leaves your browser.",
+  closingAction: "Calculate a runtime",
+  lastUpdatedLabel: "Last updated",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -38,7 +85,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.toolResultSeconds, { sec: "2" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

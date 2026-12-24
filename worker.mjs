@@ -1,3 +1,5 @@
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -198,6 +200,15 @@ async function retainedStyle(request, response, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const earlyUrl = new URL(request.url);
+    if (earlyUrl.pathname.startsWith("/api/")) {
+      try {
+        return await handleApi(request, env, ctx);
+      } catch (error) {
+        console.error(`api-error:${earlyUrl.pathname}:`, error);
+        return Response.json({ ok: false, error: "server_error", message: "Something went wrong. Try again shortly." }, { status: 500 });
+      }
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);

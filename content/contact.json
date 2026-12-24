@@ -63,7 +63,7 @@
   "faq": [
     {
       "question": "Where does my message go?",
-      "answer": "The form posts to this site's own backend, which stores it in the site's database for the owner to read. It is not shared with any other service."
+      "answer": "Only the site's owner reads it. There is no support team or ticket system behind the form, so a billing question is answered by the person who runs the site."
     },
     {
       "question": "How long are messages kept?",

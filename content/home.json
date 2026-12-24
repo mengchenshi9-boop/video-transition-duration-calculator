@@ -14,15 +14,15 @@
     {
       "id": "how-it-works",
       "title": "How the total is figured",
-      "body": "Type one line per clip, in seconds, in the order they play. If a seam carries a transition, put a comma after the clip's duration and the transition's length on the same line — `45,2` means a 45-second clip with a 2-second transition before it. A line with no comma is a hard cut. The model behind every result: total runtime = sum of clip durations − sum of transition lengths, and transition share = transition time ÷ total runtime.",
+      "body": "Type one line per clip, in seconds, in the order they play. A line with no comma is a hard cut. If a seam carries a transition, put a comma after the clip's duration and the transition's length on the same line. The model behind every result: total runtime = sum of clip durations − sum of transition lengths, and transition share = transition time ÷ total runtime.",
       "items": [
         {
           "title": "Hard cut",
-          "body": "A straight join between two clips, with no cross dissolve between them. Enter the duration alone and it adds nothing to subtract — it costs no time in the total."
+          "body": "A straight join between two clips. Enter the duration alone and it adds nothing to subtract."
         },
         {
           "title": "Transition",
-          "body": "A crossfade — often called a cross dissolve — a dip, or a fade to black. Its length sits after the comma on that clip's line and is subtracted once from the sum of the clip durations."
+          "body": "A crossfade, a dip, or a fade to black. Its length sits after the comma on that clip's line, subtracted once from the sum of the clip durations."
         },
         {
           "title": "Transition share",
@@ -33,7 +33,7 @@
     {
       "id": "worked-example",
       "title": "A worked example",
-      "body": "The tool opens with this example already filled in, so press Calculate and read it before you type your own: an intro of 30, a middle of 45 and a close of 60, with one 2-second crossfade before the close — entered as three lines: `30`, `45,2`, `60`.",
+      "body": "The tool opens with a worked example already filled in — three lines: `30`, `45,2`, `60`. Press Calculate and read it before you type your own.",
       "steps": [
         {
           "title": "Add the clip durations",
@@ -45,14 +45,14 @@
         },
         {
           "title": "Read the result",
-          "body": "The result shows 2:13, described as 133 s of footage minus 2 s of transitions, and the crossfade's share, about 1.5%. Below the numbers a seam strip draws each clip in proportion with the one overlap notched out, so you can see where the 2 seconds went."
+          "body": "The result shows 2:13, described as 133 s of footage minus 2 s of transitions, and the crossfade's share, about 1.5%."
         }
       ]
     },
     {
       "id": "why-it-matters",
       "title": "Why transitions decide your total",
-      "body": "Platform caps and client briefs give you a hard total to hit, and hand-adding clip durations quietly ignores the seconds that transitions eat. Ten clips joined by three 2-second dissolves already cost 6 seconds, which is enough to push a submission over a limit. Because the tool recalculates as you edit the lines once it has run once, trimming a clip or changing a transition's length updates the total on the spot.",
+      "body": "Platform caps and client briefs give you a hard total to hit, and hand-adding clip durations quietly ignores the seconds that transitions eat. Ten clips joined by three 2-second dissolves already cost 6 seconds — enough to push a submission over a limit.",
       "items": [
         {
           "title": "Deadline briefs",
@@ -61,27 +61,18 @@
         {
           "title": "Platform limits",
           "body": "Some platforms reject or trim uploads over a set length, so the total is worth checking before you render. YouTube, for one, publishes its [upload requirements](https://support.google.com/youtube/answer/71673), including the maximum video length a file may have."
-        },
-        {
-          "title": "Revisions",
-          "body": "When a client asks for trims, re-enter the new durations and the new total is there in seconds."
         }
       ]
     },
     {
       "id": "before-you-finalize",
       "title": "Before you finalize",
-      "body": "The total is exact for the durations you enter, but it is a planning aid rather than the deliverable itself.\n\nThe tool checks each line as it reads it: a transition longer than its own clip is reported, and a non-numeric line shows what to fix instead of guessing. Your editing software's timeline is the authoritative runtime, and where the two disagree you should trust the timeline.\n\nIf a result looks wrong, [write to us](/contact/) with the inputs you entered and the total you expected, and we will check the model."
+      "body": "The total is exact for the durations you enter, but your editing software's timeline is the authoritative runtime — trust it where the two disagree. The tool flags a transition longer than its own clip and any non-numeric line. If a result looks wrong, [write to us](/contact/)."
     },
     {
       "id": "keep-your-work",
       "title": "Keep your projects",
-      "body": "Calculations stay free, need no account and run on your device, so nothing is saved between visits — use the Copy button beside the result to keep the total as text, or retype the durations when you come back. A paid plan with saved projects, spreadsheet exports and share links is [planned on the pricing page](/pricing/) but is not open for purchase yet."
-    },
-    {
-      "id": "get-your-runtime",
-      "title": "Check your cut now",
-      "body": "[Calculate your runtime](#calculator): enter your clip durations, mark the seams that carry transitions, and read the total in seconds."
+      "body": "Calculations stay free, need no account and run on your device, so nothing is saved between visits — copy the total as text beside the result. A paid plan with saved projects, spreadsheet exports and share links is [planned on the pricing page](/pricing/) but is not open for purchase yet."
     }
   ],
   "faq": [
@@ -91,7 +82,7 @@
     },
     {
       "question": "Do transitions add time to the final video?",
-      "answer": "No. In this tool's model, each transition's length is subtracted once from the sum of the clip durations, because the transition overlaps the end of one clip and the start of the next. Your editing software's timeline remains the authoritative number."
+      "answer": "No. Each transition's length is subtracted once from the sum of the clip durations, because the transition overlaps the end of one clip and the start of the next."
     },
     {
       "question": "How do I enter a transition?",
@@ -99,11 +90,11 @@
     },
     {
       "question": "How precise is the total?",
-      "answer": "The arithmetic is exact for the durations you enter, including decimals like 12.5. Work in seconds rather than timecode — at a 25 fps frame rate, 00:01:30 is 90 seconds — and leave trimming handles out of the count. The result is a planning aid before you finalize, not a substitute for the rendered file, so always confirm the deliverable's video length against your timeline."
+      "answer": "The arithmetic is exact for the durations you enter, including decimals like 12.5. Work in seconds rather than timecode — 00:01:30 is 90 seconds at 25 fps — and leave trimming handles out."
     },
     {
       "question": "Can I save a project and come back to it?",
-      "answer": "Free calculations are not saved between visits; copy the result with the button beside it, or keep the list of durations in your notes. Saved projects, spreadsheet exports and share links are planned on the pricing page but not available yet."
+      "answer": "Free calculations are not saved between visits; copy the result with the button beside it, or keep the list of durations in your notes and paste it back into the tool when you return."
     },
     {
       "question": "Who runs this site?",

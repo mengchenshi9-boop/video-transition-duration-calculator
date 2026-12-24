@@ -307,7 +307,7 @@ li + li { margin-top: 0.5em; }
 
 .plan-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
   gap: 20px;
   align-items: stretch;
 }

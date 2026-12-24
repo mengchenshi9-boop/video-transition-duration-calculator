@@ -61,7 +61,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                   <thead>
                     <tr>
-                      <th scope="col" />
                       {section.table.columns.map((col, i) => (
                         <th key={i} scope="col">
                           {col}
@@ -72,8 +71,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <tbody>
                     {section.table.rows.map((row, i) => (
                       <tr key={i} data-record-key={i === 0 ? "pricing-price" : undefined}>
-                        <th scope="row">{row.cells[0]}</th>
-                        {row.cells.slice(1).map((cell, j) => (
+                        {row.cells.map((cell, j) => (
                           <td key={j}>{cell}</td>
                         ))}
                       </tr>

@@ -37,6 +37,7 @@
       "table": {
         "caption": "Free and Pro, side by side",
         "columns": [
+          "What",
           "Free",
           "Pro"
         ],

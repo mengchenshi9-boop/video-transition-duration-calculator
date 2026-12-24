@@ -18,7 +18,7 @@ const primary = {
   // Header / chrome
   headerMenu: "Menu",
   headerMenuClose: "Close",
-  skipToTool: "Skip to the calculator",
+  skipToTool: "Skip to content",
   footerHeadingMore: "Site",
   footerHeadingLegal: "Legal",
 

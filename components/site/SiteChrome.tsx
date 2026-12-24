@@ -50,7 +50,7 @@ export function SiteHeader({
   return (
     <header className="site-header">
       <SiteEvents />
-      <a href="#calculator" className="skip-link">{t.skipToTool}</a>
+      <a href="#main" className="skip-link">{t.skipToTool}</a>
       <div className="ss-lines header-lines">
         <div className="ss-container header-inner">
           <a href="/" className="brand" aria-label={`${config.brandName} home`}>

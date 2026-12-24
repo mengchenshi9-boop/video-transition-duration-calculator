@@ -7,15 +7,7 @@
     {
       "label": "Use the free calculator",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [

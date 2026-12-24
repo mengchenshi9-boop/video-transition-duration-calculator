@@ -20,7 +20,7 @@ type PriceSection = {
 // Sales are paused for this launch (publicSalesAllowed=false in the site
 // configuration): the page presents the plans as information and carries no
 // checkout control. When the owner turns sales on, each paid plan's action
-// here becomes its own checkout link (data-shipsite-checkout, product=pro).
+// here becomes its own purchase link (product=pro).
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const page = content as unknown as {

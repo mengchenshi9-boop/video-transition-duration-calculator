@@ -1,0 +1,63 @@
+{
+  "title": "Contact – Video Transition Duration Calculator",
+  "description": "Report a result that looks wrong, suggest a feature, ask about a plan or make a privacy request through the contact form.",
+  "h1": "Contact us",
+  "heroText": "The form on this page reaches the site's owner directly, and replies go to the address you give in it. Tell us what you need and include enough for us to act on it.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these, and each one is easier to act on with its own details.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the clip durations and transition lengths you entered and the total you expected, so the calculation can be checked step by step."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to work out and what your editing setup calls it, and we will consider it for the tool."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Say which plan you are on and what the charge or limit question is, and we will answer through the payment provider's records."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say what you want done, such as deleting an account or its saved projects, and we will confirm once it is done."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages are read by the site's owner, and you will get a reply at the address you put in the form. Billing questions that depend on the payment provider can take a little longer."
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The owner can fix the calculator and its records, not your edit.",
+      "items": [
+        {
+          "title": "General editing advice",
+          "body": "Questions about how to cut, color or mix your video belong with your editing software's own help and its community."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Transition Duration Calculator"
+    }
+  }
+}

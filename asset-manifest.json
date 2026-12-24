@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/pricing-price.svg",
+    "/images/entities/pricing-saved-projects.svg",
+    "/images/entities/pricing-csv-exports.svg",
+    "/images/entities/pricing-share-links.svg"
+  ],
+  "missing": []
+}

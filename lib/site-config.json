@@ -1,0 +1,917 @@
+{
+  "title": "Video Transition Duration Calculator",
+  "description": "Add your clip durations, mark which cuts are transitions, and see the total runtime instantly. Free, runs in your browser, nothing uploaded.",
+  "brandName": "Video Transition Duration Calculator",
+  "domain": "video-transition-duration-calculator.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Video Transition Duration Calculator – Free, No Sign-Up",
+    "description": "Add your clip durations, mark each seam as a hard cut or transition, and see the total runtime instantly. Free, runs in your browser, nothing uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Calculator",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "2fe919da2676fbf39f8aad92fe066368142c459d4da07247aba5e146d172d4aa",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:b58a96f453475d44576939ac1a393927ea61c078b64fcd4137779ec8bbb9dc9a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact – Video Transition Duration Calculator",
+    "description": "Report a result that looks wrong, suggest a feature, ask about a plan or make a privacy request through the contact form.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact – Video Transition Duration Calculator",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "36eae8520bb441a36315cf6f32f366d207169d6b70cf48a52f1d227f6387133c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:55af34ec12fbffe2b891afb4e56e84e7d85748b4fa2aa054fbfbc6789df6f56c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Video Transition Duration Calculator",
+    "description": "Runtime calculations stay free with no cap. Pro keeps your work: saved projects, spreadsheet exports and share links, from $4 a month.",
+    "index": false,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing – Video Transition Duration Calculator",
+    "routeArchetype": "pricing",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "448e765e070ef609711b1a4b4335906793fe426b1075ee727bbbebb4f3a447b2",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:3fa7ca7c62b3288224e06f71680f717cfae19cbb9b54c4a7d1f28c88a68b3526",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy",
+    "description": "What this site collects, what never leaves your browser, how long it is kept, and how to reach the owner.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e0cd98cb00fc9bbbef4aeb654a5ce3fe15c33ce9b174c4acdae8e5a3412d0d3d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service",
+    "description": "The rules for using this calculator and its Pro plan: acceptable use, the warranty boundary, liability and cancellation.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Service",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6083cafa9d62e8fd0c0c98c99965759a0a274eda0edada64da9a5a874386a3b1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies",
+    "description": "This site uses no advertising or tracking cookies, only what the page needs to work, and how to clear them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6e07ef9a1741cc11b15026cebb412b7004fbc5be8d8cb47868c7d51df08e3224",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  }
+],
+  "nav": [
+  {
+    "label": "Calculator",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#16232b",
+  "surface": "#1e3038",
+  "text": "#f2efe6",
+  "accent": "#e9a13b",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A single dark bench stage on the home; inner pages keep the",
+  "navigationModel": "Thin header: square overlap mark and wordmark left, three gr",
+  "heroComposition": "One compact title line, then the bench card as the whole scr",
+  "radiusFamily": "Bench and panels 18px, controls and buttons 10px, seam strip",
+  "buttonGeometry": "48px tall, 22-24px side padding, 10px radius; one amber fill",
+  "surfaceTreatment": "Lightness steps on the petrol ground: page ground, one step",
+  "backgroundTexture": "None: two flat planes of petrol carry everything; the seam s",
+  "dataDisplay": "Tabular numerals everywhere a duration appears; the result a",
+  "iconLanguage": "Almost none: the overlap brand mark, a drag handle of two sh",
+  "sectionSequence": [
+    "title",
+    "bench-tool-with-live-result",
+    "short-answer",
+    "how-it-is-figured",
+    "worked-example",
+    "why-it-matters",
+    "planning-aid-boundary",
+    "keep-your-work",
+    "back-to-the-bench"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The result well's figures fade-shift up 8px when a value cha",
+    "A new clip row slides in 200ms",
+    "Nothing else moves"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#16232b",
+    "surface": "#1e3038",
+    "text": "#f2efe6",
+    "accent": "#e9a13b",
+    "secondary": "#a9bdc7",
+    "gradient": {
+      "angle": 195,
+      "from": "#2f322d",
+      "to": "#554930"
+    },
+    "font": "'Public Sans', system-ui, sans-serif",
+    "headingFont": "'Archivo', 'Public Sans', system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact ivory title line on the petrol ground; no eyebro",
+    "cards": "Plain note blocks on a tone step, term set large, no icon ti",
+    "faq": "Question 17px semibold, answer directly under, no divider li",
+    "table": "Header 14px in the quiet slate, tabular figures, one very li",
+    "footer": "One step deeper petrol band: mark and wordmark left, link gr",
+    "primary": "Primary button: solid amber #E9A13B fill, dark ink #14100A l",
+    "secondary": "Secondary button: transparent fill, 1.5px solid #31454F edge",
+    "notready": "Not-ready primary keeps its amber fill and shape at 45% opac",
+    "dropzone": "No upload area: this tool takes no file, so the kit's Dropzo",
+    "input": "Text input: deep-well fill #16232B, 1.5px solid #31454F edge",
+    "select": "Select (dropdown): same family as the text input, appearance",
+    "slider": "No slider: transition lengths are number inputs with 0.5s /"
+  },
+  "aestheticDirection": "cut-bay timecode bench",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "See the seconds your transitions eat.",
+    "lede": "Add your clip durations, mark each seam, and read the final runtime and transition share instantly in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "label": "Calculator / Pricing / Contact"
+      },
+      {
+        "type": "hero",
+        "variant": "timecode stage: one compact ivory title line, then the bench",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "bench card: clip rows with timecode fields and drag handles,",
+        "capability": "transition-runtime"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "note blocks with the term set large and its role in the tota",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "sticky": true,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "margin example: the worked arithmetic set beside the reading",
+                "source": "worked-example",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "note blocks, no icons",
+                "source": "why-it-matters"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "small-print advisory panel one tone step off the ground",
+                "source": "before-you-finalize",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "keep-your-work"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "abstract overlap figure flush to its column, caption at the",
+                "source": "keep-your-work"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one closing line and one amber button whose words are the to",
+        "source": "get-your-runtime"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one title line and the page's one sentence, on the shared le",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "cards",
+                  "variant": "note blocks, one per message type, no icons",
+                  "source": "what-to-write-about"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with",
+                  "emphasis": "quiet"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "form",
+                  "variant": "bench receipt form on a tone step: stacked fields, amber sub",
+                  "capability": "contact-message",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "Your name",
+                      "name": "name",
+                      "required": true
+                    },
+                    {
+                      "type": "input",
+                      "label": "Reply address",
+                      "name": "email",
+                      "required": true,
+                      "inputType": "email"
+                    },
+                    {
+                      "type": "textarea",
+                      "label": "Your message",
+                      "name": "message",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "type": "prose",
+                  "variant": "two-line reply-time note under the form",
+                  "source": "what-to-expect",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one title line plus the outcome lede; cards begin directly u",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "plan cards side by side at 1440, Free quieter, Pro with the",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "comparison table: header 14px, tabular figures, one light ro",
+          "source": "compare"
+        },
+        {
+          "type": "prose",
+          "variant": "one short payments note under the cards",
+          "source": "trust",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "label": "Calculator / Pricing / Contact"
+        },
+        {
+          "type": "hero",
+          "variant": "timecode stage: one compact ivory title line, then the bench",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "bench card: clip rows with timecode fields and drag handles,",
+          "capability": "transition-runtime"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "note blocks with the term set large and its role in the tota",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "margin example: the worked arithmetic set beside the reading",
+                  "source": "worked-example",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "note blocks, no icons",
+                  "source": "why-it-matters"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "small-print advisory panel one tone step off the ground",
+                  "source": "before-you-finalize",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "keep-your-work"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "abstract overlap figure flush to its column, caption at the",
+                  "source": "keep-your-work"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line and one amber button whose words are the to",
+          "source": "get-your-runtime"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Send the site owner a message",
+    "summary": "The contact form's fields are trimmed and whitespace-collapsed before the message is handed to the owner's inbox.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The message and reply address are stored so the owner can answer; nothing else is collected.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Reply address",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true,
+        "multiline": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Sent confirmation"
+      }
+    ],
+    "states": {
+      "idle": "Form ready with fields empty",
+      "working": "Sending shown on the submit button",
+      "success": "Status line confirms the message was sent",
+      "error": "Status line names the missing or invalid field",
+      "empty": "Same as idle"
+    },
+    "validation": [
+      {
+        "id": "email-shape",
+        "rule": "email must contain @",
+        "message": "Enter the address you want the reply at."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "One message per submission"
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "transition-runtime",
+    "title": "Transition runtime calculator",
+    "jtbd": "Given ordered clip durations and, per seam, a hard cut or a transition length, compute and show total runtime = sum(clip durations) - sum(transition lengths), plus transition share, in the browser with no upload.",
+    "inputs": [
+      {
+        "id": "clips",
+        "kind": "text",
+        "label": "Clips and seams",
+        "placeholder": "One line per clip: duration in seconds, then the transition length at its right seam if it has one — e.g. 45,2",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "2 to 12 lines of seconds with decimals, one optional transition length per line"
+        }
+      }
+    ],
+    "output": {
+      "label": "Total runtime",
+      "description": "Total runtime as mm:ss and total seconds, transition time, transition share percentage, and a seam strip drawn from the entered clips where each transition overlap is notched in amber"
+    },
+    "acceptance": [
+      {
+        "id": "worked-example",
+        "given": {
+          "clips": "30\n45,2\n60"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "2:13"
+          },
+          {
+            "kind": "contains",
+            "value": "133"
+          },
+          {
+            "kind": "contains",
+            "value": "1.5%"
+          }
+        ]
+      },
+      {
+        "id": "hard-cuts-only",
+        "given": {
+          "clips": "10\n20\n30"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1:00"
+          },
+          {
+            "kind": "contains",
+            "value": "0%"
+          }
+        ]
+      },
+      {
+        "id": "decimals",
+        "given": {
+          "clips": "12.5\n7.5,1"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0:19"
+          },
+          {
+            "kind": "contains",
+            "value": "18"
+          }
+        ]
+      },
+      {
+        "id": "transition-too-long",
+        "given": {
+          "clips": "10,15\n20"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "longer"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Durations and seam settings are processed entirely in the visitor's browser and never sent anywhere."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given ordered clip durations and, per seam, a hard cut or a transition length, compute and show total runtime = sum(clip durations) - sum(transition lengths), plus transition share, in the browser with no upload."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": null,
+  "assetPlan": [
+  {
+    "path": "/images/entities/pricing-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-saved-projects.svg",
+    "subject": "Saved projects",
+    "purpose": "",
+    "alt": "Saved projects",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-saved-projects",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-csv-exports.svg",
+    "subject": "CSV exports",
+    "purpose": "",
+    "alt": "CSV exports",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-csv-exports",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-share-links.svg",
+    "subject": "Share links",
+    "purpose": "",
+    "alt": "Share links",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-share-links",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#16232B;--surface:#1E3038;--surface-alt:#243842;--text:#F2EFE6;--text-quiet:#A9BDC7;--accent:#E9A13B;--on-accent:#14100A;--line:#31454F;--radius-card:18px;--radius-control:10px;--font-heading:'Archivo',system-ui,sans-serif;--font-body:'Public Sans',system-ui,sans-serif}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-heading);font-weight:700;letter-spacing:-0.01em;text-wrap:balance}a{color:var(--accent)}.bench{background:var(--surface);border-radius:var(--radius-card);padding:28px}.clip-row{display:flex;gap:12px;align-items:center}.clip-row input{background:var(--background);border:1.5px solid var(--line);border-radius:var(--radius-control);color:var(--text);height:48px;padding:0 14px;font-variant-numeric:tabular-nums}.clip-row input:hover{border-color:#4A616D}.clip-row input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.seam{color:var(--text-quiet)}.btn-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-control);height:48px;padding:0 24px;font-weight:600;cursor:pointer}.btn-primary:hover{background:#F2B158}.btn-primary:active{background:#D18F27}.btn-primary:disabled,.btn-primary[aria-disabled='true']{background:var(--accent);opacity:.45;cursor:not-allowed}.btn-quiet{background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);height:48px;padding:0 18px}.btn-quiet:hover{border-color:var(--accent);color:var(--accent)}.result-well{background:var(--background);border-radius:12px;padding:20px 24px;font-variant-numeric:tabular-nums}.result-well .total{font-family:var(--font-heading);font-size:2.6rem;line-height:1}.seam-strip{display:flex;height:26px;border-radius:6px;overflow:hidden}.seam-strip .clip-seg{background:var(--surface-alt)}.seam-strip .overlap{background:var(--accent)}.status-line{color:var(--text-quiet)}.copy-link{color:var(--text);text-decoration:underline}.copy-link:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "transition-runtime"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Calculator",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Runtime totals are a planning aid; your editing software's timeline is the authoritative runtime. This site is independent and not affiliated with any editing software company."
+}

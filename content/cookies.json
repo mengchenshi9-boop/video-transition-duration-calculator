@@ -1,0 +1,25 @@
+{
+  "title": "Cookie Policy — Video Transition Duration Calculator",
+  "description": "Cookie Policy for Video Transition Duration Calculator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Video Transition Duration Calculator. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they are set, and this section will list each cookie, what it does and how long it lasts."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and product names belong to their respective owners and are used only to describe the work this tool supports."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-24"
+  }
+}

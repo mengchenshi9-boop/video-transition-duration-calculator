@@ -1,0 +1,129 @@
+{
+  "title": "Pricing – Video Transition Duration Calculator",
+  "description": "Runtime calculations stay free with no cap. Pro keeps your work: saved projects, spreadsheet exports and share links, from $4 a month.",
+  "h1": "Plans",
+  "heroText": "Checking a runtime is free for everyone, as often as you like. The paid plan is for editors who run projects every week and want their work kept: saved projects, spreadsheet exports and share links.",
+  "ctas": [
+    {
+      "label": "Use the free calculator",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every calculation is free with no account. Pro is one subscription with a monthly and a yearly price.",
+      "items": [
+        {
+          "title": "Free – for occasional checks",
+          "body": "$0. Calculations in your browser whenever you need them, no account, nothing saved between visits."
+        },
+        {
+          "title": "Pro – for editors with weekly projects",
+          "body": "$4 a month. 100 saved projects, 100 CSV exports a month, share links, and everything the free calculator does."
+        },
+        {
+          "title": "Pro yearly – the same Pro, billed once a year",
+          "body": "$40 a year. Two months free against monthly billing, and the same 100 saved projects and 100 CSV exports a month."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What differs between Free and Pro",
+      "body": "The calculator itself never changes between plans. These are the only differences.",
+      "table": {
+        "caption": "Free and Pro, side by side",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Saved projects",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "pricing-saved-projects",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "CSV exports",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "pricing-csv-exports",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Share links",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "pricing-share-links",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payments",
+      "body": "Checkout and card payments are handled by Stripe. Your card details never touch this site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account at any time. Cancellation takes effect at the end of the period you have paid for, and you keep everything Pro includes until then."
+    },
+    {
+      "question": "What happens to my saved projects when I cancel?",
+      "answer": "They stay available until the end of the paid period. Export what you want to keep as a CSV before it ends."
+    },
+    {
+      "question": "What if I am charged wrongly?",
+      "answer": "Write through the contact form with the plan you are on and what went wrong, and billing errors are put right through the payment provider."
+    },
+    {
+      "question": "Does Pro make the calculator better?",
+      "answer": "No. The calculator is the same on every plan and always free. Pro only adds keeping records: saved projects, CSV exports and share links."
+    },
+    {
+      "question": "Is tax included?",
+      "answer": "The hosted checkout states any tax that applies to your location before you confirm the payment."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Transition Duration Calculator"
+    }
+  }
+}

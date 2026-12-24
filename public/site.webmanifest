@@ -1,0 +1,16 @@
+{
+  "name": "Video Transition Duration Calculator",
+  "short_name": "Video Transition Duratio",
+  "description": "Add your clip durations, mark which cuts are transitions, and see the total runtime instantly. Free, runs in your browser, nothing uploaded.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#16232b",
+  "theme_color": "#16232b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

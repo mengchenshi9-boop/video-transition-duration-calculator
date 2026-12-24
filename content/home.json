@@ -1,0 +1,131 @@
+{
+  "title": "Video Transition Duration Calculator – Free, No Sign-Up",
+  "description": "Add your clip durations, mark each seam as a hard cut or transition, and see the total runtime instantly. Free, runs in your browser, nothing uploaded.",
+  "h1": "Video Transition Duration Calculator",
+  "heroText": "Enter your clip durations, say which seams are transitions and how long they run, and get the final total runtime and transition share in one read. Free, no sign-up, and nothing you type ever leaves your browser.",
+  "ctas": [
+    {
+      "label": "Calculate my runtime",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the total is figured",
+      "body": "Every seam between two clips is either a hard cut or a transition, and a transition overlaps the end of one clip and the start of the next. From the durations you enter, the calculator works out total runtime = sum of clip durations − sum of transition lengths, and transition share = transition time ÷ total runtime.",
+      "items": [
+        {
+          "title": "Hard cut",
+          "body": "A straight join between two clips. It adds no time and removes none, so it costs nothing in the total."
+        },
+        {
+          "title": "Transition",
+          "body": "A crossfade, dip or wipe. Enter its length at that seam and it is subtracted once from the sum of the clip durations."
+        },
+        {
+          "title": "Transition share",
+          "body": "How much of the final runtime is transition time, shown as a percentage, so you can see whether transitions are eating your budget."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "A 30-second intro, a 45-second middle and a 60-second close, with a 2-second crossfade before the close.",
+      "steps": [
+        {
+          "title": "Add the clip durations",
+          "body": "30 + 45 + 60 = 135 seconds."
+        },
+        {
+          "title": "Subtract the transition lengths",
+          "body": "The only transition is the 2-second crossfade, so 135 − 2 = 133 seconds."
+        },
+        {
+          "title": "Read the result",
+          "body": "Total runtime 133 seconds, or 2:13. The crossfade makes up about 1.5% of it."
+        }
+      ]
+    },
+    {
+      "id": "why-it-matters",
+      "title": "Why transitions decide your total",
+      "body": "Platform caps and client briefs give you a hard total to hit, and hand-adding clip durations quietly ignores the seconds that transitions eat. Ten clips joined by three 2-second dissolves already cost 6 seconds, which is enough to push a submission over a limit.",
+      "items": [
+        {
+          "title": "Deadline briefs",
+          "body": "When a client asks for a 90-second cut, you know before you export whether your edit lands inside it."
+        },
+        {
+          "title": "Platform limits",
+          "body": "Some platforms reject or trim uploads over a set length, so the total is worth checking before you render."
+        },
+        {
+          "title": "Revisions",
+          "body": "When a client asks for trims, re-enter the new durations and the new total is there in seconds."
+        }
+      ]
+    },
+    {
+      "id": "before-you-finalize",
+      "title": "Before you finalize",
+      "body": "The total is exact for the durations you enter, but it is a planning aid rather than the deliverable itself. Your editing software's timeline is the authoritative runtime, and where the two disagree you should trust the timeline. If a result looks wrong, [write to us](/contact/) with the inputs you entered and the total you expected, and we will check the model."
+    },
+    {
+      "id": "keep-your-work",
+      "title": "Keep your projects",
+      "body": "Calculations stay free and need no account. If you run projects every week, the [Pro plan](/pricing/) keeps your saved projects, spreadsheet exports and share links in one place."
+    },
+    {
+      "id": "get-your-runtime",
+      "title": "Check your cut now",
+      "body": "Scroll back up, enter your durations, and read the total in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the calculator upload my video?",
+      "answer": "No. You type in durations and seam settings, and the calculation runs entirely in your browser. No account is needed, and nothing you enter is sent anywhere."
+    },
+    {
+      "question": "Do transitions add time to the final video?",
+      "answer": "No. In this tool's model, each transition's length is subtracted once from the sum of the clip durations, because the transition overlaps the end of one clip and the start of the next. Your editing software's timeline remains the authoritative number."
+    },
+    {
+      "question": "How precise is the total?",
+      "answer": "The arithmetic is exact for the durations you enter. The result is a planning aid before you finalize, not a substitute for the rendered file, so always confirm the deliverable against your timeline."
+    },
+    {
+      "question": "Can I save a project and come back to it?",
+      "answer": "Free calculations are not saved between visits. The Pro plan keeps your saved projects, spreadsheet exports and share links, and the pricing page lists what it includes."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "Video Transition Duration Calculator is an independent site run by its owner. Corrections, feature ideas and anything that looks wrong go through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Video Transition Duration Calculator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Video Transition Duration Calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser, no install",
+        "description": "Adds ordered clip durations, subtracts transition lengths per seam, and shows total runtime and transition share in the browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

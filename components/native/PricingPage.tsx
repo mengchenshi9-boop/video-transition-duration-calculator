@@ -8,6 +8,12 @@ type PriceSection = {
   id: string;
   title: string;
   body?: string;
+  example?: {
+    inputLabel: string;
+    input: string[];
+    result: string;
+    proKeeps: { title: string; body: string }[];
+  };
   items?: { title: string; body: string }[];
   table?: {
     caption?: string;
@@ -45,6 +51,25 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         {page.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body ? <Paragraphs text={section.body} /> : null}
+            {section.example ? (
+              <div className="worked-example">
+                <p>{section.example.inputLabel}</p>
+                <pre className="ss-scroll" role="img" aria-label="Example transition list">
+                  {section.example.input.join("\n")}
+                </pre>
+                <p>
+                  <strong>{section.example.result}</strong>
+                </p>
+                <ul className="plan-list">
+                  {section.example.proKeeps.map((item, i) => (
+                    <li key={i} className="plan-card">
+                      <h3>{item.title}</h3>
+                      <Paragraphs text={item.body} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             {section.items && section.items.length > 0 ? (
               <ul className="plan-list">
                 {section.items.map((item, i) => (

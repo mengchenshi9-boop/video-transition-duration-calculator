@@ -2,7 +2,7 @@
   "title": "Pricing – Video Transition Duration Calculator",
   "description": "Runtime calculations stay free with no cap. Pro keeps your work: saved projects, spreadsheet exports and share links, from $4 a month.",
   "h1": "Plans",
-  "heroText": "Checking a runtime is free for everyone, as often as you like. The paid plan is for editors who run projects every week and want their work kept: saved projects, spreadsheet exports and share links.",
+  "heroText": "Pro is for editors who run projects every week and want their work kept: 100 saved projects, 100 CSV exports a month and share links, planned from $4 a month. Until it is on sale, checking a runtime is free for everyone, as often as you like.",
   "ctas": [
     {
       "label": "Use the free calculator",
@@ -29,6 +29,30 @@
           "body": "$40 a year, planned. Two months free against monthly billing, billed once a year."
         }
       ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: the work Pro keeps",
+      "body": "Paste this week's transition list into the calculator on the home page and it returns the total below. You can check every figure yourself right now, on the free calculator, with no account — the example is deliberately real, not a sketch.",
+      "example": {
+        "inputLabel": "The list, exactly as it goes into the calculator — one clip per line, a comma and the transition seconds where a clip crossfades into the next:",
+        "input": ["180", "240,4", "200", "150,3", "210,5", "160"],
+        "result": "The calculator returns 18:48: 1140 seconds of clips, 12 seconds of transitions overlapped away, 1128 seconds of total runtime, transitions 1.1% of the total.",
+        "proKeeps": [
+          {
+            "title": "Saved as a project",
+            "body": "Pro would store this exact list with its 18:48 total under your account, so next week you open the project instead of retyping six clips."
+          },
+          {
+            "title": "Exported as CSV",
+            "body": "Pro would export one duration,transition line per clip plus the 1128-second total — the same six lines you see here, ready to drop into your spreadsheet."
+          },
+          {
+            "title": "Shared with a link",
+            "body": "Pro would give you a link that opens this same list and its 18:48 total for a collaborator, so nobody re-derives the numbers from a screenshot."
+          }
+        ]
+      }
     },
     {
       "id": "compare",

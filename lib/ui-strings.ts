@@ -30,9 +30,10 @@ const primary = {
   toolAddClip: "Add a clip",
   toolResultLabel: "Total runtime",
   toolResultSeconds: "{sec} s of video in total",
-  toolResultFootage: "{sec} s of footage",
+  toolResultFootage: "{sec} s of clips",
   toolResultTransitions: "− {sec} s of transitions",
   toolResultShare: "{share} of the runtime is transition time",
+  toolOverlapWarning: "Warning: the overlaps before and after clip {n} add up to more than the clip's own length — the model still subtracts both, so check this seam in your editor.",
   toolExampleNote: "Example: a 30 s intro, a 45 s middle and a 60 s close with a 2 s crossfade. Edit the lines to enter your own cut.",
   toolExample: "Try this example",
   toolCopy: "Copy result",
@@ -58,7 +59,7 @@ const primary = {
 
   // Page furniture
   workedExampleLabel: "Worked example — computed by the same formula as the tool",
-  workedExampleStripLabel: "Seam strip: three clips with a 2-second crossfade notched at the first seam",
+  workedExampleStripLabel: "Seam strip: three clips with a 2-second crossfade notched at the seam between the second and third clips",
   ariaSeamStrip: "Seam strip: clips in sequence with each transition notched",
   faqTitle: "Questions people ask",
   contactFaqTitle: "Before you write",

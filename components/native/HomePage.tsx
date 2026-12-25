@@ -3,7 +3,7 @@ import { Section, Points, Faq, Closing, type Point, type FaqEntry } from "../../
 import { uiStringsFor } from "../../lib/ui-strings";
 import { Paragraphs } from "./Copy";
 import TransitionTool from "./TransitionTool";
-import { parseClips, computeTotals, formatMmSs, formatShare, seamSegments } from "../../lib/transition";
+import { parseClips, computeTotals, formatPrecise, formatShare, seamSegments } from "../../lib/transition";
 import type { NativeRouteProps } from "./registry";
 
 type SectionItem = { title?: string; body?: string };
@@ -57,7 +57,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     →
                   </span>
                   <span className="worked-sample-out">
-                    <strong>{formatMmSs(exampleResult.totalSeconds)}</strong> · {formatShare(exampleResult.share)}
+                    <strong>{formatPrecise(exampleResult.totalSeconds)}</strong> · {formatShare(exampleResult.share)}
                   </span>
                 </div>
                 <div className="seam-strip" role="img" aria-label={t.workedExampleStripLabel}>
@@ -88,11 +88,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                       />
                       <code>total = clip₁ + clip₂ + … − overlaps at seams</code>
                       <table className="ss-table formula-table">
-                        <caption>Worked example: 30 s + 45 s + 60 s with one 2 s crossfade</caption>
+                        <caption>Worked example: 30 s + 45 s + 60 s with one 2 s crossfade at the seam between clips 2 and 3</caption>
                         <tbody>
                           <tr><th scope="row">Clips</th><td>30 s, 45 s, 60 s</td></tr>
-                          <tr><th scope="row">Overlap at the seam</th><td>−2 s</td></tr>
-                          <tr><th scope="row">Total runtime</th><td>{example.ok && exampleResult ? formatMmSs(exampleResult.totalSeconds) : ""}</td></tr>
+                          <tr><th scope="row">Overlap at the seam (45,2 line)</th><td>−2 s</td></tr>
+                          <tr><th scope="row">Total runtime</th><td>{example.ok && exampleResult ? formatPrecise(exampleResult.totalSeconds) : ""}</td></tr>
                         </tbody>
                       </table>
                     </figure>

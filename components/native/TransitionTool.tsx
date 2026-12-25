@@ -11,9 +11,11 @@ import {
   parseClips,
   computeTotals,
   formatMmSs,
+  formatPrecise,
   formatSeconds,
   formatShare,
   seamSegments,
+  overlapWarnings,
   type ClipLine,
 } from "../../lib/transition";
 
@@ -83,6 +85,7 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
 
   const result = lines ? computeTotals(lines) : null;
   const segments = lines ? seamSegments(lines) : [];
+  const warnings = lines ? overlapWarnings(lines) : [];
 
   const copyResult = async () => {
     if (!result) return;
@@ -174,13 +177,13 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
         <div className="result" data-tool-output aria-live="polite">
           <div className="result-well">
             <p className="result-label">{t.toolResultLabel}</p>
-            <p className="total">{formatMmSs(result.totalSeconds)}</p>
+            <p className="total">{formatPrecise(result.totalSeconds)}</p>
             <p className="result-line">
               {formatMessage(t.toolResultSeconds, { sec: formatSeconds(result.totalSeconds) })}
               {result.transitionSeconds > 0 && (
                 <>
                   {" · "}
-                  {formatMessage(t.toolResultFootage, { sec: formatSeconds(result.totalSeconds - result.transitionSeconds) })}
+                  {formatMessage(t.toolResultFootage, { sec: formatSeconds(result.clipSeconds) })}
                   {" · "}
                   {formatMessage(t.toolResultTransitions, { sec: formatSeconds(result.transitionSeconds) })}
                 </>
@@ -190,6 +193,15 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
               {formatMessage(t.toolResultShare, { share: formatShare(result.share) })}
             </p>
           </div>
+          {warnings.length > 0 && (
+            <div className="result result-warning" data-overlap-warning role="status">
+              {warnings.map((i) => (
+                <p key={i} className="field-error">
+                  {formatMessage(t.toolOverlapWarning, { n: i + 1 })}
+                </p>
+              ))}
+            </div>
+          )}
           <div
             className="seam-strip"
             role="img"

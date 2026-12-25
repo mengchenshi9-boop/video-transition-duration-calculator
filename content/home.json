@@ -15,7 +15,7 @@
     {
       "id": "how-it-works",
       "title": "How the total is figured",
-      "body": "Type one line per clip, in seconds, in the order they play. A line with no comma is a hard cut. If a seam carries a transition, put a comma after the clip's duration and the transition's length on the same line. The model behind every result: total runtime = sum of clip durations − sum of transition lengths, and transition share = transition time ÷ total runtime.",
+      "body": "Type one line per clip, in seconds, in the order they play. A line with no comma is a hard cut. If a seam carries a transition, put a comma after the clip's duration and the transition's length on the same line. The model behind every result: total runtime = sum of clip durations − sum of transition lengths, and transition share = transition time ÷ total runtime. This formula applies only to cuts where each transition consumes footage from the clip durations you enter. If a transition is fully covered by frames you keep on both sides and the marked length on your timeline does not change, enter no transition value and subtract nothing.",
       "items": [
         {
           "title": "Hard cut",
@@ -42,7 +42,7 @@
         },
         {
           "title": "Subtract the transition lengths",
-          "body": "The only transition is the 2-second crossfade, so 135 − 2 = 133 seconds."
+          "body": "The only transition is the 2-second crossfade between the second and third clips (on the 45,2 line), so 135 − 2 = 133 seconds."
         },
         {
           "title": "Read the result",
@@ -122,43 +122,6 @@
       ]
     },
     {
-      "id": "clock-durations",
-      "title": "Durations in mm:ss or hh:mm:ss",
-      "body": "Most editors, cameras and podcast apps show a duration as clock time, not as a plain number. To convert video duration to seconds, split the timestamp at the colons and treat each part separately: **mm:ss** means minutes times 60 plus the seconds, so 04:30 is 4 × 60 + 30 = 270 seconds. **hh:mm:ss** adds the hours first: hours times 3600, plus minutes times 60, plus the seconds — 01:10:00 is 3600 + 600 + 0 = 4200 seconds."
-    },
-    {
-      "id": "convert-step-by-step",
-      "title": "How to convert: minutes and seconds separately",
-      "body": "Work one unit at a time and you cannot go wrong:\n\n1. **Hours to seconds:** hours × 3600 (skip this for mm:ss).\n2. **Minutes to seconds:** minutes × 60.\n3. **Seconds stay as they are.**\n4. **Add the three results together.**\n\nThe whole formula is `seconds = hours × 3600 + minutes × 60 + seconds`. For a duration under an hour it is simply minutes × 60 + seconds — nothing else changes.",
-      "steps": []
-    },
-    {
-      "id": "podcast-example",
-      "title": "A worked example: three podcast segments in hh:mm:ss",
-      "body": "Say a show has three segments timed as clock durations: 00:45:30, 01:10:00 and 00:35:15. Converting each one with the formula above gives 2730 s, 4200 s and 2115 s. Add up video lengths — 2730 + 4200 + 2115 = 9045 seconds, which reads back as 2:30:45. Those three numbers are exactly what you paste into the [calculator above](#calculator), one per line.",
-      "steps": [
-        { "title": "00:45:30", "body": "0 × 3600 + 45 × 60 + 30 = 2730 s" },
-        { "title": "01:10:00", "body": "1 × 3600 + 10 × 60 + 0 = 4200 s" },
-        { "title": "00:35:15", "body": "0 × 3600 + 35 × 60 + 15 = 2115 s" },
-        { "title": "Total", "body": "2730 + 4200 + 2115 = 9045 s = 2:30:45" }
-      ]
-    },
-    {
-      "id": "paste-the-seconds",
-      "title": "Paste the seconds straight into the tool",
-      "body": "You do not need to add the conversions by hand. Type the seconds into the [calculator input above](#calculator), one duration per line, mark any crossfades, and the total runtime appears immediately — with no sign-up and nothing sent to a server."
-    },
-    {
-      "id": "conversion-mistakes",
-      "title": "Common conversion mistakes",
-      "body": "Three slip-ups account for almost every wrong total we see:\n\n- **60 in the minutes field.** 1:00 is one minute (60 s); entering 60 in a minutes column means 60 minutes, an hour too long.\n- **Forgetting the ×60.** Adding 45 and 30 as plain numbers gives 75 instead of 45 × 60 + 30 = 2730.\n- **Rounding too early.** 45.5 seconds is 45.5, not 46; round only at the end, if at all — the calculator handles decimals like 45.5 exactly.",
-      "items": [
-        { "title": "60 in the minutes field", "body": "1:00 is one minute = 60 s; a bare 60 in a minutes column means 60 minutes." },
-        { "title": "Forgetting the ×60", "body": "45 + 30 gives 75; minutes × 60 + seconds gives 2730." },
-        { "title": "Rounding too early", "body": "Keep 45.5 as 45.5; round only the final total if you need to." }
-      ]
-    },
-    {
       "id": "why-it-matters",
       "title": "Why transitions decide your total",
       "body": "Platform caps and client briefs give you a hard total to hit, and hand-adding clip durations quietly ignores the seconds transitions eat — ten clips joined by three 2-second dissolves already cost 6 seconds. Some platforms reject or trim uploads over a set length; YouTube, for one, publishes its [upload requirements](https://support.google.com/youtube/answer/71673), including the maximum video length a file may have."
@@ -184,7 +147,7 @@
     },
     {
       "question": "How do I enter a transition?",
-      "answer": "On the line of the clip that plays after the seam, type the clip's duration, a comma, then the transition's length in seconds. Leave the comma out for a hard cut."
+      "answer": "A transition sits at the right seam of the line it is written on: type the clip's duration, a comma, then the transition's length in seconds, so \"45,2\" places a 2-second transition between the 45-second clip and the next one. Leave the comma out for a hard cut."
     },
     {
       "question": "How precise is the total?",

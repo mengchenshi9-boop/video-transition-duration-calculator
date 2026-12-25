@@ -224,10 +224,10 @@ export async function handleApi(request, env, ctx) {
   const method = request.method;
 
   // ------------------------------------------------------------ events
-  // Aggregate mode: events are accepted (and dropped) even with no database,
-  // so the page's own telemetry never breaks a visit.
+  // Storage unavailable is reported as a failure, never acknowledged as
+  // stored: a visit recorded nowhere must not look recorded.
   if (path === "/api/_site/events" && method === "POST") {
-    if (!env.DB) return json({ ok: true });
+    if (!env.DB) return bad("db_unavailable", 503, "The site's event storage is not reachable; this visit was not recorded.");
     const { body, tooLarge } = await readJsonBody(request);
     if (tooLarge) return storeBodyTooLarge();
     const events = Array.isArray(body) ? body : [body];

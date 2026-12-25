@@ -71,6 +71,31 @@ export function formatMmSs(seconds: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+/** The exact value as m:ss with a decimal when needed: 28.5 -> "00:28.5",
+ *  30 -> "00:30", 133 -> "02:13". No rounding of the main result. */
+export function formatPrecise(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const rest = seconds - m * 60;
+  const whole = Number.isInteger(seconds);
+  const s = whole ? rest : Math.floor(rest);
+  const secPart = whole
+    ? String(s).padStart(2, "0")
+    : `${String(s).padStart(2, "0")}.${Math.round((rest - s) * 10)}`;
+  return `${String(m).padStart(2, "0")}:${secPart}`;
+}
+
+/** Indices of middle clips whose left and right overlaps add up to more than
+ *  the clip's own length: the model still subtracts both, so the seam needs a
+ *  look in the editor. */
+export function overlapWarnings(lines: ClipLine[]): number[] {
+  const warned: number[] = [];
+  for (let i = 1; i < lines.length - 1; i++) {
+    const sum = (lines[i - 1].transition ?? 0) + (lines[i].transition ?? 0);
+    if (sum > lines[i].duration) warned.push(i);
+  }
+  return warned;
+}
+
 /** 133 -> "133", 19 -> "19", 18.5 -> "18.5". */
 export function formatSeconds(seconds: number): string {
   const rounded = Math.round(seconds * 10) / 10;

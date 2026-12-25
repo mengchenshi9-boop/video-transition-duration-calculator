@@ -13,7 +13,16 @@
   --font-heading: "Archivo", system-ui, sans-serif;
   --font-body: "Public Sans", system-ui, sans-serif;
   --measure: 68ch;
+  /* Type scale tokens (recipe-styles.ts ships only the colour/font tokens,
+     so the display step is defined here where it is used). */
+  --text-display: clamp(2rem, 1.45rem + 2.2vw, 2.6rem);
+  --text-title: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+  --text-heading: 1.15rem;
+  --text-lead: 1.15rem;
 }
+
+h2 { font-size: var(--text-title); }
+h3 { font-size: var(--text-heading); }
 
 body {
   font-family: var(--font-body);
@@ -22,6 +31,7 @@ body {
 
 /* One reading measure and one title treatment across every page. */
 h1, h2, h3 { text-wrap: balance; }
+main h1 { font-size: var(--text-display); }
 p, li { text-wrap: pretty; }
 .ss-section p { max-width: var(--measure); }
 .plan-card p { max-width: none; }

@@ -77,6 +77,43 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               {section.body ? (
                 <div className="section-body">
                   <Paragraphs text={section.body} />
+                  {section.id === "worked-example" && example.ok && exampleResult && (
+                    <div className="worked-sample-io">
+                      <code className="worked-sample-in">30 &nbsp;45,2 &nbsp;60</code>
+                      <span className="worked-sample-arrow" aria-hidden="true">→</span>
+                      <span className="worked-sample-out">
+                        <strong>{formatPrecise(exampleResult.totalSeconds)}</strong> · {formatShare(exampleResult.share)}
+                      </span>
+                    </div>
+                  )}
+                  {section.id === "clock-durations" && (
+                    <table className="ss-table">
+                      <caption>Converting clock timestamps to seconds</caption>
+                      <thead>
+                        <tr><th scope="col">Timestamp</th><th scope="col">Working</th><th scope="col">Seconds</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row">04:30</th><td>4 × 60 + 30</td><td>270</td></tr>
+                        <tr><th scope="row">12:45</th><td>12 × 60 + 45</td><td>765</td></tr>
+                        <tr><th scope="row">01:04:30</th><td>3600 + 240 + 30</td><td>3870</td></tr>
+                        <tr><th scope="row">02:00:45</th><td>7200 + 0 + 45</td><td>7245</td></tr>
+                      </tbody>
+                    </table>
+                  )}
+                  {section.id === "podcast-example" && (
+                    <table className="ss-table">
+                      <caption>Three podcast segments, converted and totalled</caption>
+                      <thead>
+                        <tr><th scope="col">Segment</th><th scope="col">Timestamp</th><th scope="col">Working</th><th scope="col">Seconds</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row">1</th><td>00:45:30</td><td>45 × 60 + 30</td><td>2730</td></tr>
+                        <tr><th scope="row">2</th><td>01:10:00</td><td>3600 + 600 + 0</td><td>4200</td></tr>
+                        <tr><th scope="row">3</th><td>00:35:15</td><td>2100 + 15</td><td>2115</td></tr>
+                        <tr><th scope="row">Total</th><td>—</td><td>2730 + 4200 + 2115</td><td>9045 s = 2:30:45</td></tr>
+                      </tbody>
+                    </table>
+                  )}
                   {section.id === "how-it-works" && (
                     <figure className="formula-figure">
                       <img

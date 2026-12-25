@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Total runtime",
-          "body": "The sum of all clip durations, minus the sum of all transition lengths. A transition overlaps the clips it joins, so its length is removed once from the total."
+          "body": "The sum of all clip durations, minus the sum of all transition lengths. A [crossfade](https://en.wikipedia.org/wiki/Crossfade) or any transition overlaps the clips it joins, so its length is removed once from the total."
         },
         {
           "title": "Transition share",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Precision",
-          "body": "Durations are entered in seconds with two decimal places, and the total is displayed to the second, so frame-level rounding differences are outside what this tool measures."
+          "body": "Durations are entered in seconds with two decimal places, and the total is displayed at its exact value — 00:28.5 stays 00:28.5, never rounded to 00:29 — so [frame-rate](https://en.wikipedia.org/wiki/Frame_rate) rounding differences are outside what this tool measures."
         }
       ]
     },
@@ -52,7 +52,7 @@
     {
       "id": "verify-before-release",
       "title": "How to verify before you rely on it",
-      "body": "You can confirm the tool is behaving on your own device in under a minute: open the calculator, confirm the pre-filled example (30 / 45.2 / 60) shows 2:13 and about 1.5%, edit a transition length and confirm the total changes by exactly that amount, then copy the result table as plain text to take with you."
+      "body": "You can confirm the tool is behaving on your own device in under a minute: open the calculator, re-run the worked example above and confirm it shows 2:13 and about 1.5%, edit a transition length and confirm the total changes by exactly that amount, then copy the result table as plain text to take with you."
     }
   ],
   "faq": [

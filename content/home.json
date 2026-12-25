@@ -2,8 +2,8 @@
   "title": "Video Transition Duration Calculator – Free, No Sign-Up",
   "description": "Add your clip durations, mark each seam as a hard cut or transition, and see the total runtime instantly. Free, runs in your browser, nothing uploaded.",
   "h1": "Video Transition Duration Calculator",
-  "heroText": "Enter your clip durations, mark the transitions, read the total runtime instantly — free, in your browser.",
-  "hint": "Enter every duration in seconds — see below for converting mm:ss or hh:mm:ss timestamps.",
+  "heroText": "Enter your clip durations, mark the transitions, read the total runtime instantly — free.",
+  "hint": "Durations in seconds — mm:ss and hh:mm:ss conversion below.",
   "ctas": [
     {
       "label": "Calculate my runtime",
@@ -15,15 +15,23 @@
     {
       "id": "how-it-works",
       "title": "How the total is figured",
-      "body": "Type one line per clip, in seconds, in the order they play. A line with no comma is a hard cut. If a seam carries a transition, put a comma after the clip's duration and the transition's length on the same line. The model behind every result: total runtime = sum of clip durations − sum of transition lengths, and transition share = transition time ÷ total runtime. This formula applies only to cuts where each transition consumes footage from the clip durations you enter. If a transition is fully covered by frames you keep on both sides and the marked length on your timeline does not change, enter no transition value and subtract nothing.",
+      "body": "Type one line per clip, in seconds, in the order they play. The model behind every result: total runtime = sum of clip durations − sum of transition lengths, and transition share = transition time ÷ total runtime.",
       "items": [
+        {
+          "title": "Line format",
+          "body": "A line with no comma is a hard cut. If a seam carries a transition, put a comma after the clip's duration and the transition's length on the same line."
+        },
+        {
+          "title": "When the formula applies",
+          "body": "Only cuts where each transition consumes footage from the clip durations you enter. If a transition is fully covered by frames you keep on both sides and the marked length on your timeline does not change, enter no transition value and subtract nothing."
+        },
         {
           "title": "Hard cut",
           "body": "A straight join between two clips. Enter the duration alone and it adds nothing to subtract."
         },
         {
           "title": "Transition",
-          "body": "A crossfade, a dip, or a fade to black. Its length sits after the comma on that clip's line, subtracted once from the sum of the clip durations."
+          "body": "A [crossfade](https://en.wikipedia.org/wiki/Crossfade), a dip, or a fade to black. Its length sits after the comma on that clip's line, subtracted once from the sum of the clip durations."
         },
         {
           "title": "Transition share",
@@ -117,7 +125,7 @@
         },
         {
           "title": "Rounding too early",
-          "body": "Keep decimals like 2730.5 intact until the final sum; rounding each clip first drifts a ten-clip episode by whole seconds."
+          "body": "Keep decimals like 2730.5 intact until the final sum; [rounding](https://en.wikipedia.org/wiki/Rounding) each clip first drifts a ten-clip episode by whole seconds."
         }
       ]
     },

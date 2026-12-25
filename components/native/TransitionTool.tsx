@@ -186,6 +186,10 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
                   {formatMessage(t.toolResultFootage, { sec: formatSeconds(result.clipSeconds) })}
                   {" · "}
                   {formatMessage(t.toolResultTransitions, { sec: formatSeconds(result.transitionSeconds) })}
+                  {" · "}
+                  {formatMessage(t.toolResultAlone, {
+                    sec: formatSeconds(result.totalSeconds - result.transitionSeconds),
+                  })}
                 </>
               )}
             </p>
@@ -215,9 +219,6 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
               />
             ))}
           </div>
-          <p className="status-line sample-note" data-shipsite-sample="clips-lines">
-            {t.toolExampleNote}
-          </p>
         </div>
       )}
     </div>

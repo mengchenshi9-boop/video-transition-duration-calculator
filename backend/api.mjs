@@ -272,9 +272,12 @@ export async function handleApi(request, env, ctx) {
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad("invalid_email", 400, "Enter a valid email address so a reply can reach you.");
     if (!message) return bad("empty_message", 400, "Write your message before sending.");
     if (message.length > 5000) return bad("too_long", 400, "Please keep the message under 5,000 characters.");
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, page, created_at) VALUES (?, ?, ?, ?, ?)")
+    const insert = await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, page, created_at) VALUES (?, ?, ?, ?, ?)")
       .bind(crypto.randomUUID(), email, message, String(body.page ?? "").slice(0, 200) || null, new Date().toISOString())
       .run();
+    if (!insert.success || insert.meta?.changes !== 1) {
+      return bad("contact_not_stored", 503, "Your message was not saved. Please try again.");
+    }
     return json({ ok: true, stored: true });
   }
 

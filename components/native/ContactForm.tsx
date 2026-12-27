@@ -28,8 +28,8 @@ export default function ContactForm() {
           message: String(data.get("message") ?? ""),
         }),
       });
-      const body = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (response.ok && body.ok) {
+      const body = (await response.json().catch(() => ({}))) as { ok?: boolean; stored?: boolean; error?: string };
+      if (response.ok && body.ok === true && body.stored === true) {
         setStatus(t.contactStored);
         form.reset();
       } else {

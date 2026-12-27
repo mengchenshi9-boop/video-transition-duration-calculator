@@ -8,10 +8,18 @@ import type { NativeRouteProps } from "./registry";
 type Item = { title?: string; body?: string };
 type AboutSection = { id: string; title: string; body?: string; items?: Item[] };
 
-// The worked example is computed by the same canonical model the tool uses,
-// never by hand: 30 + (45 with a 2 s cross) + 60.
-const example = parseClips("30\n45,2\n60");
-const exampleResult = example.ok ? computeTotals(example.lines) : null;
+const examples = [
+  {
+    input: "30\n45,2\n60",
+    title: "Two seconds of shared clip time",
+    detail: "45,2 means the last 2 seconds of clip 2 play alongside the first 2 seconds of clip 3. Count that overlap once.",
+  },
+  {
+    input: "30\n45\n60",
+    title: "Handles cover the crossfade",
+    detail: "Extra frames outside the marked clips (handles) cover the entire effect. The marked timeline length stays unchanged, so enter 45 alone and subtract nothing.",
+  },
+];
 
 export default function AboutPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -46,20 +54,20 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
               {section.body ? (
                 <div className="section-body">
                   <Paragraphs text={section.body} />
-                  {section.id === "worked-example" && example.ok && exampleResult && (
-                    <figure className="formula-figure">
-                      <code>total = clip₁ + clip₂ + … − overlaps at seams</code>
-                      <table className="ss-table formula-table">
-                        <caption>Worked example: 30 s + 45 s + 60 s with one 2 s crossfade</caption>
-                        <tbody>
-                          <tr><th scope="row">Clips</th><td>30 s, 45 s, 60 s</td></tr>
-                          <tr><th scope="row">Overlap at the seam</th><td>−2 s</td></tr>
-                          <tr><th scope="row">Total runtime</th><td>{formatMmSs(exampleResult.totalSeconds)}</td></tr>
-                          <tr><th scope="row">Transition share</th><td>{formatShare(exampleResult.share)}</td></tr>
-                        </tbody>
-                      </table>
-                    </figure>
-                  )}
+                  {section.id === "worked-example" && examples.map(({ input, title, detail }) => {
+                    const parsed = parseClips(input);
+                    if (!parsed.ok) throw new Error("Invalid worked example");
+                    const { clipSeconds, transitionSeconds, totalSeconds, share } = computeTotals(parsed.lines);
+                    return (
+                      <figure className="formula-figure" key={input}>
+                        <figcaption><strong>{title}</strong></figcaption>
+                        <p>{detail}</p>
+                        <pre><code>{input}</code></pre>
+                        <p>Runtime: {clipSeconds} − {transitionSeconds} = {totalSeconds} s <strong>({formatMmSs(totalSeconds).padStart(5, "0")})</strong></p>
+                        <p>Counted share: {transitionSeconds}/{totalSeconds} {share ? "≈" : "="} {formatShare(share)}</p>
+                      </figure>
+                    );
+                  })}
                 </div>
               ) : null}
               {points.length > 0 ? <Points items={points} /> : null}

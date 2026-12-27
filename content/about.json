@@ -1,8 +1,8 @@
 {
   "title": "About This Calculator – How It Works",
-  "description": "What the Video Transition Duration Calculator does, the formula behind the total, who it helps, and when to lengthen or shorten a transition.",
+  "description": "How the Video Transition Duration Calculator counts overlap. Compare two edits of the same three clips to see when a crossfade changes runtime.",
   "h1": "About this calculator",
-  "heroText": "This is a free browser tool for video editors and short-form or podcast makers who need to know a finished video's total runtime after transitions are taken into account. Enter your clip durations, mark each seam as a hard cut or a transition, and read the total and the transition share. Everything is calculated in your browser — nothing is uploaded.",
+  "heroText": "This free browser tool helps video editors, short-form creators and podcast makers calculate finished runtime. Enter one clip per line in seconds. After a comma, add only the overlap with the next clip that uses time from both entered durations. Everything is calculated in your browser — nothing is uploaded.",
   "ctas": [
     {
       "label": "Open the calculator",
@@ -22,11 +22,11 @@
       "items": [
         {
           "title": "Total runtime",
-          "body": "The sum of all clip durations, minus the sum of all transition lengths. A [crossfade](https://en.wikipedia.org/wiki/Crossfade) or any transition overlaps the clips it joins, so its length is removed once from the total."
+          "body": "Add the clip durations, then subtract each actual overlap once. If two clips play together for part of the time you entered, the sum counts that time twice. The duration of a [crossfade](https://en.wikipedia.org/wiki/Crossfade) alone does not tell you how much to subtract."
         },
         {
           "title": "Transition share",
-          "body": "The total transition length divided by the total runtime, shown as a percentage of the finished video."
+          "body": "Divide the counted overlap by the finished runtime and express it as a percentage. This measures overlap within the entered clips, not how long an effect is visible."
         },
         {
           "title": "Precision",
@@ -36,23 +36,23 @@
     },
     {
       "id": "worked-example",
-      "title": "A worked example",
-      "body": "The calculator opens with this example pre-filled: clips of 30, 45 and 60 seconds with one 2-second transition. The sum of the clips is 135 seconds; subtracting the 2-second transition gives 133 seconds, shown as 2:13. The transition is about 1.5% of the runtime."
+      "title": "Two edits of the same 135 seconds",
+      "body": "Both edits use 30 + 45 + 60 = 135 seconds of clips and a 2-second crossfade between clips 2 and 3. Only the second input line changes."
     },
     {
       "id": "lengthen-or-shorten",
-      "title": "When to lengthen or shorten a transition",
-      "body": "Because a longer transition removes more from the total, transition length is one lever when a runtime is over a platform limit or a client's target. Shortening a transition adds time back; lengthening it trims the total. The transition share shows how much of the runtime transitions are consuming, so you can see when they have grown past what the piece needs."
+      "title": "What to check when you change an effect",
+      "body": "Compare the marked timeline duration before and after the edit. A longer fade can change the pacing without shortening the video. If you need to meet a runtime limit, check the timeline after trimming your clips and update the entered durations and overlaps."
     },
     {
       "id": "limitations-and-tips",
       "title": "Limitations and tips",
-      "body": "The result is exact only for the durations you enter. Frame-rate and rounding differences between editors mean your editing software's timeline is the authoritative runtime — trust it where the two disagree. And keep transitions reasonable: a very long transition relative to your clips distorts the total more than the model is meant to serve."
+      "body": "Your editing timeline is the final check because editors can round to frame boundaries. If the overlaps before and after a middle clip add up to more than its length, check both cuts in your editor. The calculator still subtracts both overlaps."
     },
     {
       "id": "verify-before-release",
       "title": "How to verify before you rely on it",
-      "body": "You can confirm the tool is behaving on your own device in under a minute: open the calculator, re-run the worked example above and confirm it shows 2:13 and about 1.5%, edit a transition length and confirm the total changes by exactly that amount, then copy the result table as plain text to take with you."
+      "body": "Paste each example into the calculator and compare the results below the input with the figures above. The clip total should stay the same. Removing the comma and 2 from the second line should add two seconds to the runtime. You can copy the result table as plain text."
     }
   ],
   "faq": [

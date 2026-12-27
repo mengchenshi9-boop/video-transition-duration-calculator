@@ -1,8 +1,8 @@
 {
   "title": "Terms of Service",
-  "description": "The rules for using this calculator and its Pro plan: acceptable use, the warranty boundary, liability and cancellation.",
+  "description": "The rules for using this calculator and its planned Pro plan: acceptable use, the warranty boundary, liability and cancellation.",
   "h1": "Terms of Service",
-  "heroText": "Short terms for a small tool: use the calculator freely, and Pro is a subscription you can cancel at any time.",
+  "heroText": "Use the calculator for free without an account. Pro is coming soon, so there is no subscription to renew or cancel.",
   "ctas": [],
   "sections": [
     {
@@ -23,7 +23,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions",
-      "body": "Pro bills monthly or yearly through a hosted payment provider and renews until cancelled. Cancelling stops the next charge and keeps your access to the end of the period already paid for. Tax, if any, is stated by the checkout before you confirm."
+      "body": "Pro is not for sale. The free calculator never renews or charges you. Under the planned terms, a hosted payment provider would bill monthly or yearly and show any tax before confirmation. Subscriptions would renew until cancelled. Cancellation would stop the next charge and leave access in place through the paid period."
     }
   ],
   "schema": {

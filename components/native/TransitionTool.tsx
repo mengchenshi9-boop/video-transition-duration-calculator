@@ -32,7 +32,9 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
   const [hasText, setHasText] = useState(true);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  const run = (text: string) => {
+  const [exampleOnly, setExampleOnly] = useState(false);
+  const run = (text: string, example = false) => {
+    setExampleOnly(example);
     const parsed = parseClips(text);
     if (!parsed.ok) {
       if (parsed.error === "empty") {
@@ -162,7 +164,7 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
               if (!input) return;
               input.value = SAMPLE;
               setHasText(true);
-              run(SAMPLE);
+              run(SAMPLE, true);
             }}
           >
             {t.toolExample}
@@ -220,6 +222,9 @@ export default function TransitionTool({ t }: { t: UiStrings }) {
             ))}
           </div>
         </div>
+      )}
+      {state === "success" && result && !exampleOnly && (
+        <p className="status-line">Did this match your edit? <a href="/contact/">Share feedback</a></p>
       )}
     </div>
   );

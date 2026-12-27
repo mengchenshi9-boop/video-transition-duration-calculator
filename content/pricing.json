@@ -1,8 +1,8 @@
 {
   "title": "Pricing – Video Transition Duration Calculator",
-  "description": "Runtime calculations stay free with no cap. Pro keeps your work: saved projects, spreadsheet exports and share links, from $4 a month.",
+  "description": "Runtime calculations stay free with no cap. Pro is coming soon: saved projects, CSV exports and share links, planned from $4 a month.",
   "h1": "Plans",
-  "heroText": "Pro is for editors who run projects every week and want their work kept: saved projects, spreadsheet exports and share links, planned from $4 a month. Until it is on sale, checking a runtime is free for everyone, as often as you like.",
+  "heroText": "Calculate runtimes for free, as often as you like. Pro is coming soon for editors who want to save projects, export CSV files and share links.",
   "ctas": [
     {
       "label": "Use the free calculator",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every calculation is free with no account and no cap, and the calculator itself never changes between plans. Pro, which keeps your work — saved projects, spreadsheet exports and share links — is planned but not on sale yet: there is nothing to buy today, and free use stays exactly as it is.",
+      "body": "All plans use the same calculation. Pro is not on sale yet, so there are no charges or renewals.",
       "items": [
         {
           "title": "Free – for occasional checks",
@@ -70,7 +70,7 @@
           "cells": [
             "Price",
             "$0",
-            "$4 a month, planned"
+            "Not on sale yet. See monthly and yearly prices above."
           ],
           "status": "working",
           "recordKey": "pricing-price"
@@ -108,21 +108,21 @@
     {
       "id": "trust",
       "title": "Payments",
-      "body": "Pro is not open for purchase yet, so there is no checkout on this page today. When it launches, checkout and card payments will be handled by Stripe, and your card details will never touch this site."
+      "body": "Pro is not for sale. There is no checkout, charge or automatic renewal today."
     }
   ],
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "Once Pro is on sale, you will cancel from your account at any time. Cancellation takes effect at the end of the period you have paid for, and you keep everything Pro includes until then."
+      "answer": "There is nothing to cancel today. Under the planned subscription terms, you could cancel from your account at any time. Cancellation takes effect at the end of the period you have paid for, and you keep everything Pro includes until then."
     },
     {
       "question": "What happens to my saved projects when I cancel?",
-      "answer": "They stay available until the end of the paid period. Export what you want to keep as a CSV before it ends."
+      "answer": "Under the proposed plans, they would stay available until the end of the paid period. Export what you want to keep as a CSV before it ends."
     },
     {
       "question": "What if I am charged wrongly?",
-      "answer": "Write through the contact form with the plan you are on and what went wrong, and billing errors are put right through the payment provider."
+      "answer": "The calculator is free, so there is no payment to refund today. If you see an unexpected charge, report it through the contact form without including card details. Confirmed billing errors are corrected through the payment provider."
     },
     {
       "question": "Does Pro make the calculator better?",

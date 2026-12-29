@@ -63,7 +63,9 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
                         <figcaption><strong>{title}</strong></figcaption>
                         <p>{detail}</p>
                         <pre><code>{input}</code></pre>
-                        <p>Runtime: {clipSeconds} − {transitionSeconds} = {totalSeconds} s <strong>({formatMmSs(totalSeconds).padStart(5, "0")})</strong></p>
+                        <p>Runtime: {clipSeconds} − {transitionSeconds} = {totalSeconds} s <strong>({formatMmSs(totalSeconds).padStart(5, "0")})</strong>
+                          {transitionSeconds === 2 && <> — <a href="/">try the 2-second overlap example</a></>}
+                        </p>
                         <p>Counted share: {transitionSeconds}/{totalSeconds} {share ? "≈" : "="} {formatShare(share)}</p>
                       </figure>
                     );

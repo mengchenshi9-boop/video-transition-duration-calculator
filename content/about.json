@@ -16,6 +16,108 @@
   ],
   "sections": [
     {
+      "id": "shared-middle-clip",
+      "title": "What if both transitions use the same middle clip?",
+      "body": "Add the incoming and outgoing overlaps and compare their sum with the middle clip's duration. A five-second shot can spend two seconds fading in and three seconds fading out. Those transitions meet exactly. The shot has no time on its own, but neither transition needs to use the same part of it twice.",
+      "items": [
+        {
+          "title": "Find the two numbers that belong to the shot",
+          "body": "Read the overlap on the preceding line first. It tells you how much of the beginning of the middle clip plays alongside the previous clip. Then read the overlap on the middle line itself. That number describes the end of the middle clip, where the following clip comes in. The first number on the middle line is its full duration, including both of those portions."
+        },
+        {
+          "title": "Leave room for the part you want viewers to see clearly",
+          "body": "Suppose the middle shot is a title card. You want viewers to see the lettering at full strength for one second between dissolves. With five seconds available and two seconds already used at the entrance, you can spend at most two seconds on the exit. A three-second exit fits the arithmetic but leaves no uninterrupted reading time. The same distinction matters when a podcast guest needs a clean pause between two overlapping voices."
+        },
+        {
+          "title": "Separate the effect from the time it consumes",
+          "body": "One useful thing to know about this calculator is that it measures time shared by the durations you enter. An editor can draw a dissolve across a cut using extra source frames beyond the marked ends of the shots. If the next shot still starts in the same place and the marked sequence keeps its length, leave that effect out of the subtraction. If only part of the effect shortens the sequence, enter only the measured shortening attributable to that seam."
+        },
+        {
+          "title": "Check each join before checking the pair",
+          "body": "An individual positive overlap must be shorter than each of the two clips it joins. A five-second overlap against a five-second clip fails that check, even if the other clip is much longer. The combined check works differently: equality is allowed, and only a sum greater than the middle duration raises the shared-clip warning. Keeping those tests separate explains why two individually acceptable numbers can still deserve a second look."
+        }
+      ]
+    },
+    {
+      "id": "two-seam-example",
+      "title": "Check the two seams against five seconds",
+      "body": "Copy these three lines into the [editable calculator](/#calculator), replacing the sample already in the box. Keep the line breaks and use seconds throughout. Press Calculate to see the result below the input. You can then change one number at a time without retyping the other clips.",
+      "input": "10\n5,3\n10",
+      "items": [
+        {
+          "title": "Read the input before doing the arithmetic",
+          "body": "The first line should include the two-second entrance to the middle shot: enter 10,2 on that line. The second line, 5,3, gives the middle shot five seconds and assigns three seconds to its exit. The final 10 is the closing shot's duration. The comma separates fields; it is not a decimal mark. To enter half a second, use 0.5. The three clip durations and the two overlap lengths are your inputs. Runtime and share are calculated from them."
+        },
+        {
+          "title": "Account for every second",
+          "body": "The clips would run for 10 + 5 + 10 = 25 seconds with hard cuts. The two overlaps use 2 + 3 = 5 seconds. Subtracting each once gives 25 − 5 = 20 seconds, displayed as 00:20. On the middle shot, 5 − 2 − 3 = 0 seconds remain outside the transitions. That zero refers to the time the shot plays alone, not its duration on screen. All five seconds of the shot still contribute to the edit."
+        },
+        {
+          "title": "Why the result says 25% rather than 20%",
+          "body": "A common question about this calculator concerns the denominator. Transition share asks how much of the finished runtime is counted as overlap. Here the answer is 5 ÷ 20 × 100 = 25%. To tell a producer how much shorter the edit became, divide by the original clip total instead: 5 ÷ 25 × 100 = 20%. Both percentages describe the same five seconds. Label the first one transition share and the second one reduction from the hard-cut length."
+        },
+        {
+          "title": "Change the second line to 5,4",
+          "body": "Keep 10,2 and the closing 10 unchanged. The entrance still needs two seconds, but the exit now needs four. Each transition is shorter than either clip at its own cut. Together they require 2 + 4 = 6 seconds of a five-second middle shot. Look for the warning about clip 2. The tool still computes 25 − 6 = 19 seconds and a share of 6 ÷ 19 × 100, approximately 31.6%. These are arithmetic results, not a promise that your editor can produce that arrangement."
+        },
+        {
+          "title": "Locate the extra second",
+          "body": "Imagine marking the middle shot from zero to five on a ruler. The entry occupies zero to two. A four-second exit must begin at one and continue to five. Between one and two, both transitions call for the same material. Your editor might shorten an effect, use additional frames or require a different arrangement of tracks. If three shots actually play together, the sum of the two transition lengths no longer tells you how many distinct seconds contain an effect. Check the picture as well as the clock."
+        },
+        {
+          "title": "Distinguish a warning from a rejected line",
+          "body": "Another detail about this calculator matters when you edit the list by keyboard. Start with the twenty-second result, then replace the second line with 5,5. The outgoing overlap now equals the middle duration. The previous total should disappear and an error should take its place. Correct the line to 5,2. The new result should be 21 seconds, with four seconds of overlap and a transition share of about 19%. This time the middle shot plays alone for one second."
+        },
+        {
+          "title": "Do not substitute a guess for a missing duration",
+          "body": "You need a positive duration for every clip and a known overlap for every seam that consumes time. A duration alone means no deduction on that line. It does not mean the overlap is waiting to be discovered. Blank lines are skipped, and empty comma-separated fields can be discarded, so a partial list can look complete to the tool. If you have not measured a clip or decided how its join works, stop there. Do not use a total or percentage for the complete edit until you have supplied the missing information."
+        },
+        {
+          "title": "Check the last line separately",
+          "body": "The last shot has no following shot in this example. Its duration is required, but a second number is not. A subtle point about this calculator is that a positive value after the final comma is still deducted if it is shorter than the last clip. Leave it off for a fade to black that plays entirely inside the existing ending. If you clear the whole box, the result clears too. Enter a complete list and press Calculate again to start a fresh comparison."
+        }
+      ]
+    },
+    {
+      "id": "verify-timeline",
+      "title": "Verify the result on your timeline",
+      "body": "Measure the elapsed time from the start of the first shot to the end boundary of the last shot. Use the same sequence, playback speed and export range for both readings. You can check the twenty-second example without using the subtraction formula by placing each shot at its expected start position.",
+      "items": [
+        {
+          "title": "Build an independent start-and-end check",
+          "body": "Start the first clip at second 0 and end it at second 10. The middle clip starts two seconds before that end, at second 8, and runs for five seconds to second 13. The closing clip starts three seconds before that boundary, at second 10. Its ten seconds take you to second 20. Read across the sequence: eight seconds of the first shot alone, two seconds of the first pair, three seconds of the second pair and seven seconds of the last shot alone. Those four intervals add to twenty seconds."
+        },
+        {
+          "title": "Use consistent boundaries and units",
+          "body": "The [W3C Media Fragments URI 1.0 (basic) Recommendation](https://www.w3.org/TR/media-frags/#naming-time) describes temporal fragments as intervals that include the start and exclude the end. With that convention, duration in seconds equals end time minus start time. A range beginning at 40 seconds and ending at 60 seconds therefore lasts 20 seconds. The end is the boundary after the material you counted. If your editor shows the last included frame instead, use its selection duration or advance to the next frame boundary before subtracting."
+        },
+        {
+          "title": "Know which formula you are checking",
+          "body": "For the site's own definitions, see [How the total is figured](/#how-it-works). The runtime formula is the sum of entered clip seconds minus the sum of counted overlap seconds. The share formula is counted overlap seconds divided by runtime seconds, multiplied by 100. The W3C convention explains the elapsed-time check; it does not prescribe a transition percentage or how an editing application must handle a dissolve. That distinction is important when comparing advice about this calculator with instructions for a specific editor."
+        },
+        {
+          "title": "Find the first cut where the clocks disagree",
+          "body": "Duplicate the sequence before changing anything. On the copy, compare the hard-cut length with the length after adding just the first transition. Then add the second transition and measure again. If the first comparison agrees but the second does not, inspect the middle shot's remaining frames and the closing shot's start. Check whether the editor moved later clips or simply changed which source frames appear around a stationary cut. A gap left by a trim can also keep the ending in place."
+        },
+        {
+          "title": "Allow for frames and separate tracks",
+          "body": "At a constant 25 frames per second, a selection of 500 frames lasts 500 ÷ 25 = 20 seconds. A single frame lasts 0.04 seconds, so check the frame count when the difference is small. Keep your original measurements rather than reconstructing them from a rounded display. For a larger discrepancy, look for an audio tail, a title on another track or a selected export range that extends beyond the last picture. Do not add the full duration of a soundtrack that plays under the same pictures."
+        },
+        {
+          "title": "Keep a record of the edit you measured",
+          "body": "For a short video, save the three input lines alongside the cut name and the measured sequence length. For a recurring podcast, note whether the intro and outro already include their fades. A practical difference between your editing project and the information about this calculator on this page is that the project contains the media and edit decisions. The browser has only the numbers you enter. It cannot inspect a source file, discover a missing handle or confirm what was rendered."
+        },
+        {
+          "title": "Free calculations and planned project storage",
+          "body": "Video editors, creators and podcast producers can check as many lists as they need without an account. The free calculation runs locally in the browser. Copy the result as text and keep the input separately if you want to reproduce the edit later. Free calculations are not a cloud project archive. The planned paid service would add saved projects, CSV exports and share links, not a different calculation. Pro is not currently on sale. The [privacy policy](/privacy/) distinguishes local calculations from information submitted through the contact form."
+        },
+        {
+          "title": "Report a result you cannot reconcile",
+          "body": "If you have a question about this calculator, send the smallest complete example that shows the discrepancy through the [contact form](/contact/). Include the order of the clips, which seams shorten the sequence, the result you saw and the duration your editor measured. Mention the frame rate and whether your end mark includes the last frame. The independent site owner can use those details to follow the arithmetic without needing your footage. Only include information you are comfortable sending in a message."
+        }
+      ]
+    },
+    {
       "id": "how-the-math-works",
       "title": "How the math works",
       "body": "The tool uses one simple model, and the formula is public so you can check any result by hand:",

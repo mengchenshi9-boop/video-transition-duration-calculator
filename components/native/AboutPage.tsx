@@ -6,7 +6,7 @@ import { parseClips, computeTotals, formatMmSs, formatShare } from "../../lib/tr
 import type { NativeRouteProps } from "./registry";
 
 type Item = { title?: string; body?: string };
-type AboutSection = { id: string; title: string; body?: string; items?: Item[] };
+type AboutSection = { id: string; title: string; body?: string; input?: string; items?: Item[] };
 
 const examples = [
   {
@@ -54,6 +54,7 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
               {section.body ? (
                 <div className="section-body">
                   <Paragraphs text={section.body} />
+                  {section.input && <pre className="ss-scroll"><code>{section.input}</code></pre>}
                   {section.id === "worked-example" && examples.map(({ input, title, detail }) => {
                     const parsed = parseClips(input);
                     if (!parsed.ok) throw new Error("Invalid worked example");
